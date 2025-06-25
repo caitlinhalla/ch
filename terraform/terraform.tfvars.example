@@ -1,0 +1,11 @@
+# Copy this file to terraform.tfvars and customize the values
+
+domain_name = "caitlinhalla.com"
+aws_region  = "us-east-1"
+environment = "production"
+
+# CloudFront price classes:
+# - PriceClass_All: Use all edge locations (highest cost)
+# - PriceClass_200: Use US, Canada, Europe, Asia, Middle East, and Africa
+# - PriceClass_100: Use only US, Canada, and Europe (lowest cost)
+cloudfront_price_class = "PriceClass_100"
