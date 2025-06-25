@@ -1,8 +1,4 @@
-import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Mail, FileText } from "lucide-react"
-import { FaLinkedin } from "react-icons/fa"
-import { Link } from "react-router"
 
 export default function Landing() {
   return (
@@ -10,8 +6,8 @@ export default function Landing() {
       {/* Hero Section */}
       <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-8 mb-8 sm:mb-12">
         <div className="flex-shrink-0">
-          <img 
-            src="/images/ch.png" 
+          <img
+            src="/images/ch.png"
             alt="Caitlin Halla"
             className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-full object-cover border-4 border-primary/30"
           />
@@ -22,26 +18,6 @@ export default function Landing() {
           <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 max-w-2xl">
             Transforming complex technical concepts into clear, accessible documentation
           </p>
-          <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center lg:justify-start">
-            <Button asChild className="w-full sm:w-auto">
-              <Link to="/resume">
-                <FileText className="mr-2 h-4 w-4" />
-                View Resume
-              </Link>
-            </Button>
-            <Button variant="outline" asChild className="w-full sm:w-auto">
-              <a href="mailto:caitlinhalla@gmail.com">
-                <Mail className="mr-2 h-4 w-4" />
-                Contact
-              </a>
-            </Button>
-            <Button variant="outline" asChild className="w-full sm:w-auto">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                <FaLinkedin className="mr-2 h-4 w-4" />
-                LinkedIn
-              </a>
-            </Button>
-          </div>
         </div>
       </div>
 

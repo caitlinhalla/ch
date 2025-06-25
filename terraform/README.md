@@ -97,34 +97,36 @@ aws cloudfront create-invalidation \
 
 Expected monthly cost: **$2-10** depending on traffic.
 
-## Deployment Automation
+## GitHub Actions Setup
 
-Consider setting up GitHub Actions for automatic deployments:
+After deploying infrastructure, set up automated deployments:
 
-```yaml
-# .github/workflows/deploy.yml
-name: Deploy to AWS
-on:
-  push:
-    branches: [main]
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 18
-      - run: yarn install
-      - run: yarn build
-      - uses: aws-actions/configure-aws-credentials@v2
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
-      - run: aws s3 sync ./dist s3://caitlinhalla.com --delete
-      - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
+### 1. Get GitHub Secrets Values
+
+```bash
+# Get all required values for GitHub secrets
+terraform output github_secrets_setup
+
+# Get sensitive secret (copy this value)
+terraform output github_actions_aws_secret_access_key
 ```
+
+### 2. Configure GitHub Secrets
+
+Go to your GitHub repository → Settings → Secrets and variables → Actions:
+
+- `AWS_ACCESS_KEY_ID`: From terraform output
+- `AWS_SECRET_ACCESS_KEY`: From terraform output (sensitive)
+- `S3_BUCKET_NAME`: `caitlinhalla.com`
+- `CLOUDFRONT_DISTRIBUTION_ID`: From terraform output
+
+### 3. Automatic Deployment
+
+Once secrets are configured, every push to `main` will automatically:
+- Build the React application
+- Deploy to S3
+- Invalidate CloudFront cache
+- Complete in ~2-3 minutes
 
 ## Troubleshooting
 

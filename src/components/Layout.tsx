@@ -1,8 +1,9 @@
 import { useState } from "react"
 import { Outlet, NavLink } from "react-router"
 import { cn } from "@/lib/utils"
-import { FileText, User, PenTool, Menu, X } from "lucide-react"
+import { FileText, User, PenTool, Menu, X, Mic, Code, Mail } from "lucide-react"
 import { FaLinkedin } from "react-icons/fa"
+import { Button } from "./ui/button"
 
 export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -11,6 +12,8 @@ export default function Layout() {
     { to: "/", icon: User, label: "About" },
     { to: "/resume", icon: FileText, label: "Resume" },
     { to: "/writing", icon: PenTool, label: "Writing" },
+    { to: "/speaking", icon: Mic, label: "Speaking" },
+    { to: "/projects", icon: Code, label: "Projects" },
   ]
 
   return (
@@ -43,10 +46,10 @@ export default function Layout() {
                 ))}
               </div>
             </div>
-            
+
             <div className="flex items-center gap-4">
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/caitlinhalla"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -54,7 +57,12 @@ export default function Layout() {
               >
                 <FaLinkedin className="h-5 w-5" />
               </a>
-              
+              <a href="mailto:caitlinhalla@gmail.com?subject=Portfolio">
+                <Button variant="ghost" size="icon" asChild className="w-full sm:w-auto">
+                  <Mail className="mr-2 h-4 w-4" />
+                </Button>
+              </a>
+
               {/* Mobile Menu Button */}
               <button
                 className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -65,7 +73,7 @@ export default function Layout() {
               </button>
             </div>
           </div>
-          
+
           {/* Mobile Navigation */}
           {mobileMenuOpen && (
             <div className="md:hidden border-t bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/20">
