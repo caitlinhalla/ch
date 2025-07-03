@@ -6,39 +6,69 @@ import { Building2, Calendar, MapPin } from "lucide-react"
 export default function Resume() {
   const experience = [
     {
-      title: "Senior Technical Writer",
-      company: "TechCorp Solutions",
-      location: "San Francisco, CA",
-      period: "2020 - Present",
+      title: "Developer Evangelist",
+      company: "Splunk - a Cisco Company",
+      location: "Portland, OR, USA (Remote)",
+      period: "2024 - Present",
       description: [
-        "Lead technical writer for flagship API platform, serving 10,000+ developers",
-        "Established documentation standards and style guide adopted company-wide",
-        "Reduced support tickets by 40% through improved documentation clarity",
-        "Mentored team of 5 junior technical writers"
+        "Research and write technical how-to content to guide developers, SREs, and DevOps teams",
       ]
     },
     {
-      title: "Technical Writer",
-      company: "CloudBase Systems",
-      location: "Seattle, WA",
-      period: "2017 - 2020",
+      title: "Senior Software Engineer",
+      company: "Year One",
+      location: "Portland, OR, USA (Remote)",
+      period: "2022 - 2023",
       description: [
-        "Created comprehensive documentation for cloud infrastructure products",
-        "Developed interactive tutorials and code samples for developer portal",
-        "Collaborated with engineering teams in agile environment",
-        "Improved documentation deployment pipeline, reducing publish time by 60%"
+        "Used Ruby on Rails to deliver high-quality features and provide customers the tools they needed to support early-career engineers",
+        "Contributed to content development of our learning platform",
+        "Created video scripts and filmed content for the purpose of mentoring early-career engineers through their first year in tech"
       ]
     },
     {
-      title: "Junior Technical Writer",
-      company: "StartupHub",
-      location: "Austin, TX",
-      period: "2014 - 2017",
+      title: "Senior Software Engineer",
+      company: "New Relic",
+      location: "Portland, OR, USA",
+      period: "2018 - 2022",
       description: [
-        "Wrote user guides and help documentation for SaaS products",
-        "Maintained knowledge base with 500+ articles",
-        "Conducted user research to improve documentation effectiveness",
-        "Introduced docs-as-code workflow using Git and Markdown"
+        "Extended and maintained New Relic’s resilient, high-traffic API platform, NerdGraph, using GraphQL, Elixir, and React",
+        "Contributed to the Unified API team’s internal API documentation to guide internal engineers and future Unified API developers",
+        "Collaborated with Product Management, Product Marketing, Product Language, and Engineering Teams to develop New Relic’s open-source NerdGraph documentation and user-facing content",
+        "Authored technical blog posts on New Relic’s public blog to help customers easily explore and consume New Relic monitoring data",
+        "Built out video tutorials, conference presentations, internal and external documentation, and how-to guides to educate and support customers",
+        "Managed our team’s internal support channel to help internal engineers debug, use, and/or extend their interactions with NerdGraph"
+      ]
+    },
+    {
+      title: "Software Engineer",
+      company: "Zapproved",
+      location: "Portland, OR, USA",
+      period: "2017 - 2018",
+      description: [
+        "Recruited by the Systems Director of Engineering to be one of three founding members of the Core Team — a systems team created to identify commonalities between Zapproved’s three software products and engineer universal solutions",
+        "Programmed in C#/.NET and a wide array of AWS services to deliver customer-valued features over two week sprint cycles",
+        "Collaborated with an Agile team of software engineers to design, plan, prioritize, and deliver shippable features that made our customers 'ridiculously happy.'"
+      ]
+    },
+    {
+      title: "Web Development Intern",
+      company: "Zapproved",
+      location: "Portland, OR, USA",
+      period: "2017",
+      description: [
+        "Learned React.js onsite in order to implement a frontend redesign of Lumen Learning’s customer-facing Teacher Tools page",
+      ]
+    },
+    {
+      title: "Teacher",
+      company: "San Rafael City Schools",
+      location: "San Rafael, CA, USA",
+      period: "2012-2015",
+      description: [
+        "Instructed classes of 65% English Language Learners, 81% low-income, as a certified Guided Language Acquisition Design (GLAD) teacher and teacher Trainer-In-Training",
+        "Increased 93% of students’ California English Language Development Test scores from below-average to above-average in one school year",
+        "Developed teaching curriculum and content with grade-level team from scratch based on Guided Language Acquisition Design research and Common Core Standards/Next Generation Science Standards",
+        "Organized and led school-wide Individual Education Plan (IEP) meetings"
       ]
     }
   ]
@@ -52,14 +82,19 @@ export default function Resume() {
 
   const education = [
     {
-      degree: "Master of Arts in Technical Communication",
-      school: "University of Washington",
-      year: "2014"
+      degree: "Computer Programming Certification",
+      school: "Epicodus",
+      year: "2017"
     },
     {
-      degree: "Bachelor of Arts in English",
-      school: "University of Texas at Austin",
-      year: "2012"
+      degree: "Multiple Subject Teaching Credential",
+      school: "Dominican University of California",
+      year: "2013"
+    },
+    {
+      degree: "B.A. English, emphasis in Creative Writing, minor Biological Sciences",
+      school: "California Polytechnic State University",
+      year: "2011"
     }
   ]
 

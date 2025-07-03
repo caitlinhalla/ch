@@ -26,18 +26,21 @@ export default function Landing() {
         <h2 className="text-xl sm:text-2xl font-semibold mb-4">About Me</h2>
         <div className="prose prose-slate max-w-none text-sm sm:text-base">
           <p className="text-muted-foreground mb-4">
-            With over 10 years of experience in technical writing, I specialize in creating comprehensive documentation
-            for software products, APIs, and developer tools. My passion lies in bridging the gap between complex
-            technical systems and their users, ensuring that everyone can understand and effectively use technology.
+            I've always loved making tricky topics feel simple. Whether I'm explaining photosynthesis to kindergarteners (true story), walking
+            through a complex API integration, or writing a blog post about Kubernetes monitoring, my goal is the same: help people understand
+            and move forward with confidence.</p>
+          <p className="text-muted-foreground mb-4">
+            Over the past few years, I've gone from building production systems to building content around them. At New Relic, I worked on
+            the company's GraphQL API (NerdGraph) using Elixir, and created a ton of supporting docs and tutorials to help users navigate
+            its complexity. I saw firsthand how better communication—both written and technical—could completely transform the user experience.</p>
+          <p className="text-muted-foreground mb-4">
+            More recently, I've been a Developer Evangelist at Splunk, where I've published 30+ technical blogs, led workshops, and created
+            guides on everything from OpenTelemetry to troubleshooting distributed systems. I love digging into new technologies and finding
+            the clearest way to explain them.
           </p>
           <p className="text-muted-foreground mb-4">
-            I have worked with leading technology companies, helping them establish documentation standards, streamline
-            content workflows, and build knowledge bases that serve millions of users worldwide. My expertise includes
-            API documentation, user guides, developer tutorials, and technical blog posts.
-          </p>
-          <p className="text-muted-foreground">
-            When I'm not writing documentation, you can find me contributing to open-source projects, mentoring
-            aspiring technical writers, or exploring new documentation tools and methodologies.
+            These days, I focus on technical writing, developer education, and making documentation that's actually enjoyable to read. If you're
+            into clear communication, great docs, and empowering users, we'll probably get along.
           </p>
         </div>
       </Card>
