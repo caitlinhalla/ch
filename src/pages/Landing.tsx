@@ -9,7 +9,7 @@ export default function Landing() {
           <img
             src="/images/ch.png"
             alt="Caitlin Halla"
-            className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-full object-cover border-4 border-primary/30"
+            className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-full object-cover border-4 border-primary/40 shadow-[0_0_20px_rgba(182,202,202,0.3)]"
           />
         </div>
         <div className="flex-1 text-center lg:text-left">

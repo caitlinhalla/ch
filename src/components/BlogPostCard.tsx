@@ -5,7 +5,7 @@ import type { BlogPost } from "@/types/BlogPost";
 
 export function BlogPostCard({ post }: { post: BlogPost }) {
     return (
-        <Card className="hover:shadow-lg transition-shadow bg-gradient-to-br from-white to-[#B6CACA]">
+        <Card className="hover:shadow-[0_10px_25px_-5px_rgba(182,202,202,0.3)] transition-shadow">
             <CardHeader className="pb-4">
                 <div className="flex justify-between items-start gap-3 sm:gap-4">
                     <div className="flex-1 min-w-0">
