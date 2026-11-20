@@ -24,3 +24,9 @@ dist-ssr
 *.sw?
 
 .terraform
+
+# Yarn 4 (node-modules linker): commit the pinned release, not local state
+.yarn/*
+!.yarn/releases
+!.yarn/patches
+!.yarn/plugins

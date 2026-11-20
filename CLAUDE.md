@@ -48,19 +48,20 @@ The project follows a standard Vite + React template structure:
 
 - **Build System**:
   - Vite handles bundling, dev server, and HMR
-  - Currently using @vitejs/plugin-react (Babel-based)
+  - Uses @vitejs/plugin-react
 
 ## Key Dependencies
 
-- **React 19.1.0** - Latest React version with new JSX transform
-- **React Router v7.6.2** - Installed but not yet implemented
-- **TanStack Query v1.0.0** - Installed but not yet implemented
-- **Lucide React** - Icon library (configured in components.json)
+- **React 19** with the new JSX transform
+- **React Router 8** - `BrowserRouter` routes in `src/App.tsx`
+- **Lucide React 1.x** - Icon library (configured in components.json)
 - **Radix UI** - Headless UI primitives (via shadcn/ui)
 
 ## Development Notes
 
 - No testing framework is currently configured
 - ESLint is set up with basic React rules but can be expanded for production use (see README.md for type-aware rules)
-- The project uses React 19 (latest version) with the new JSX transform
-- Yarn 4 (Berry) with Plug'n'Play enabled - dependencies are in `.yarn/cache/`
+- Yarn 4, pinned via `yarnPath` (`.yarn/releases/`) so it runs without corepack; `nodeLinker: node-modules` (no Plug'n'Play)
+- Yarn's `npmMinimalAgeGate` (1 day) refuses package versions published in the last 24h; when upgrading, pick versions older than that (`npx npm-check-updates -u --cooldown 1`)
+- TypeScript: `@typescript/native` is TS 7 and provides `tsc` (used by `yarn build`); `typescript` is aliased to `@typescript/typescript6` because typescript-eslint needs the TS 6 API. Drop the alias once typescript-eslint supports TS 7.1+
+- TS 7 hard-errors on options deprecated in TS 6 (e.g. `baseUrl` is gone; `paths` are relative to the tsconfig)
