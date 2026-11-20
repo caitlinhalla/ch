@@ -11,16 +11,20 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
-        node-version: '18'
-        cache: 'yarn'
+        node-version: '24'
+
+    # The runner's global Yarn is 1.x; corepack switches to the version pinned
+    # in package.json "packageManager" (Yarn 4). Must run after setup-node.
+    - name: Enable corepack
+      run: corepack enable
 
     - name: Install dependencies
-      run: yarn install --frozen-lockfile
+      run: yarn install --immutable
 
     - name: Build application
       run: yarn build
