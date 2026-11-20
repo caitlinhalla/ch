@@ -35,8 +35,8 @@ export default function Layout() {
                       cn(
                         "flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors",
                         isActive
-                          ? "bg-muted text-foreground"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                          ? "bg-primary/10 text-primary-foreground font-medium border border-primary/20"
+                          : "text-muted-foreground hover:text-foreground hover:bg-primary/5"
                       )
                     }
                   >
@@ -87,8 +87,8 @@ export default function Layout() {
                       cn(
                         "flex items-center gap-3 px-3 py-3 text-base font-medium rounded-md transition-colors w-full",
                         isActive
-                          ? "bg-muted text-foreground"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                          ? "bg-primary/10 text-primary-foreground font-medium border border-primary/20"
+                          : "text-muted-foreground hover:text-foreground hover:bg-primary/5"
                       )
                     }
                   >
