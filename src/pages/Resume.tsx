@@ -1,6 +1,8 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
+import { BulletList } from "@/components/BulletList"
+import { PageHeader } from "@/components/PageHeader"
 import { Building2, Calendar, MapPin } from "lucide-react"
 
 export default function Resume() {
@@ -104,119 +106,93 @@ export default function Resume() {
     "Google Technical Writing Certificate"
   ]
 
-  return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2">Resume</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          Senior Technical Writer with 10+ years of experience in creating clear, comprehensive documentation for complex software products.
-        </p>
-      </div>
+  const lastCategory = Object.keys(skills).at(-1)
 
-      {/* Experience Section */}
-      <section className="mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Experience</h2>
-        <div className="space-y-4 sm:space-y-6">
-          {experience.map((job, index) => (
-            <Card key={index}>
-              <CardHeader className="pb-4">
-                <div className="flex flex-col gap-3 sm:gap-2">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                    <div className="flex-1">
-                      <CardTitle className="text-lg sm:text-xl">{job.title}</CardTitle>
-                      <CardDescription className="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
-                        <span className="flex items-center gap-1 text-xs sm:text-sm">
-                          <Building2 className="h-3 w-3" />
-                          {job.company}
-                        </span>
-                        <span className="hidden sm:inline">•</span>
-                        <span className="flex items-center gap-1 text-xs sm:text-sm">
-                          <MapPin className="h-3 w-3" />
-                          {job.location}
-                        </span>
-                      </CardDescription>
-                    </div>
-                    <Badge variant="secondary" className="flex items-center gap-1 w-fit self-start text-xs">
-                      <Calendar className="h-3 w-3" />
+  return (
+    <div className="mx-auto max-w-4xl">
+      <PageHeader title="Resume">
+        Senior Technical Writer with 10+ years of experience in creating clear, comprehensive documentation for complex software products.
+      </PageHeader>
+
+      <section aria-labelledby="experience" className="mb-12 sm:mb-16">
+        <h2 id="experience" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Experience</h2>
+        <ol className="space-y-5">
+          {experience.map((job) => (
+            <li key={`${job.company}-${job.period}`}>
+              <Card className="gap-4">
+                <CardHeader>
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <CardTitle className="text-lg sm:text-xl">{job.title}</CardTitle>
+                    <Badge variant="secondary" className="order-first sm:order-none">
+                      <Calendar aria-hidden="true" />
                       {job.period}
                     </Badge>
                   </div>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-2">
-                  {job.description.map((item, i) => (
-                    <li key={i} className="flex items-start">
-                      <span className="text-primary mr-2 mt-0.5">•</span>
-                      <span className="text-xs sm:text-sm leading-relaxed">{item}</span>
+                  <CardDescription className="flex flex-col gap-x-4 gap-y-1 text-sm sm:flex-row sm:flex-wrap">
+                    <span className="flex items-center gap-1.5">
+                      <Building2 className="size-3.5" aria-hidden="true" />
+                      {job.company}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="size-3.5" aria-hidden="true" />
+                      {job.location}
+                    </span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <BulletList items={job.description} className="text-sm sm:text-base" />
+                </CardContent>
+              </Card>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="skills" className="mb-12 sm:mb-16">
+        <h2 id="skills" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Skills</h2>
+        <Card>
+          <CardContent className="space-y-5">
+            {Object.entries(skills).map(([category, items]) => (
+              <div key={category}>
+                <h3 className="mb-2 font-semibold">{category}</h3>
+                <ul className="flex flex-wrap gap-1.5">
+                  {items.map((skill) => (
+                    <li key={skill}>
+                      <Badge variant="secondary">{skill}</Badge>
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section className="mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Skills</h2>
-        <Card>
-          <CardContent className="pt-4 sm:pt-6">
-            <div className="space-y-4 sm:space-y-6">
-              {Object.entries(skills).map(([category, items]) => (
-                <div key={category}>
-                  <h3 className="font-medium mb-2 text-sm sm:text-base">{category}</h3>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {items.map((skill) => (
-                      <Badge key={skill} variant="secondary" className="text-xs">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                  {category !== Object.keys(skills)[Object.keys(skills).length - 1] && (
-                    <Separator className="mt-4" />
-                  )}
-                </div>
-              ))}
-            </div>
+                {category !== lastCategory && <Separator className="mt-5" />}
+              </div>
+            ))}
           </CardContent>
         </Card>
       </section>
 
-      {/* Education Section */}
-      <section className="mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Education</h2>
+      <section aria-labelledby="education" className="mb-12 sm:mb-16">
+        <h2 id="education" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Education</h2>
         <Card>
-          <CardContent className="pt-4 sm:pt-6">
-            <div className="space-y-4">
+          <CardContent>
+            <ul className="space-y-5">
               {education.map((edu, index) => (
-                <div key={index}>
-                  <h3 className="font-medium text-sm sm:text-base">{edu.degree}</h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
-                    {edu.school} • {edu.year}
+                <li key={edu.degree}>
+                  <h3 className="font-semibold">{edu.degree}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {edu.school}, {edu.year}
                   </p>
-                  {index < education.length - 1 && <Separator className="mt-4" />}
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </section>
-
-      {/* Certifications Section */}
-      <section>
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Certifications</h2>
-        <Card>
-          <CardContent className="pt-4 sm:pt-6">
-            <ul className="space-y-2">
-              {certifications.map((cert, index) => (
-                <li key={index} className="flex items-start">
-                  <span className="text-primary mr-2 mt-0.5">•</span>
-                  <span className="text-xs sm:text-sm leading-relaxed">{cert}</span>
+                  {index < education.length - 1 && <Separator className="mt-5" />}
                 </li>
               ))}
             </ul>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section aria-labelledby="certifications">
+        <h2 id="certifications" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Certifications</h2>
+        <Card>
+          <CardContent>
+            <BulletList items={certifications} className="text-sm sm:text-base" />
           </CardContent>
         </Card>
       </section>

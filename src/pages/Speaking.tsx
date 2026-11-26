@@ -1,7 +1,10 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Calendar, MapPin, Users, ExternalLink, Play, FileText } from "lucide-react"
+import { BulletList } from "@/components/BulletList"
+import { ExternalLink } from "@/components/ExternalLink"
+import { PageHeader } from "@/components/PageHeader"
+import { Calendar, MapPin, Users, ExternalLink as ExternalLinkIcon, Play, FileText, Mail, Radio, Presentation, type LucideIcon } from "lucide-react"
 
 interface Talk {
   title: string
@@ -17,6 +20,14 @@ interface Talk {
     blog?: string
   }
   topics: string[]
+}
+
+const typeIcons: Record<Talk["type"], LucideIcon> = {
+  conference: Presentation,
+  webinar: Play,
+  podcast: Radio,
+  workshop: FileText,
+  meetup: Users,
 }
 
 export default function Speaking() {
@@ -128,192 +139,128 @@ export default function Speaking() {
     "Open Source Documentation"
   ]
 
-  const getTypeIcon = (type: Talk['type']) => {
-    switch (type) {
-      case 'conference': return <Users className="h-4 w-4" />
-      case 'webinar': return <Play className="h-4 w-4" />
-      case 'podcast': return <Play className="h-4 w-4" />
-      case 'workshop': return <FileText className="h-4 w-4" />
-      case 'meetup': return <Users className="h-4 w-4" />
-      default: return <Users className="h-4 w-4" />
-    }
-  }
-
-  const getTypeColor = (type: Talk['type']) => {
-    switch (type) {
-      case 'conference': return 'bg-blue-100 text-blue-800'
-      case 'webinar': return 'bg-green-100 text-green-800'
-      case 'podcast': return 'bg-purple-100 text-purple-800'
-      case 'workshop': return 'bg-orange-100 text-orange-800'
-      case 'meetup': return 'bg-pink-100 text-pink-800'
-      default: return 'bg-gray-100 text-gray-800'
-    }
-  }
-
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2">Speaking & Talks</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          Sharing insights on technical communication, developer experience, and building better documentation.
-        </p>
-      </div>
+    <div className="mx-auto max-w-4xl">
+      <PageHeader title="Speaking & talks">
+        Sharing insights on technical communication, developer experience, and building better documentation.
+      </PageHeader>
 
-      {/* Speaking Inquiry CTA */}
-      <Card className="mb-6 sm:mb-8 bg-primary/5 border-primary/20">
-        <CardContent className="pt-4 sm:pt-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex-1">
-              <h3 className="font-semibold mb-1 text-sm sm:text-base">Interested in having me speak?</h3>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                I'd love to share my experience with your audience. Let's discuss how I can contribute to your event.
-              </p>
-            </div>
-            <Button asChild className="w-full sm:w-auto">
-              <a href="mailto:caitlinhalla@gmail.com?subject=Speaking Inquiry">
-                Contact Me
-              </a>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <aside aria-labelledby="invite" className="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 p-5 sm:flex-row sm:items-center sm:p-6">
+        <div>
+          <h2 id="invite" className="font-semibold">Interested in having me speak?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            I'd love to share my experience with your audience. Let's discuss how I can contribute to your event.
+          </p>
+        </div>
+        <Button asChild className="w-full shrink-0 sm:w-auto">
+          <a href="mailto:caitlinhalla@gmail.com?subject=Speaking Inquiry">
+            <Mail aria-hidden="true" />
+            Email about speaking
+          </a>
+        </Button>
+      </aside>
 
-      {/* Past Talks */}
-      <section className="mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Recent Talks</h2>
-        <div className="space-y-4 sm:space-y-6">
-          {talks.map((talk, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader className="pb-4">
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                    <div className="flex-1 min-w-0">
-                      <CardTitle className="text-lg sm:text-xl leading-tight">{talk.title}</CardTitle>
-                      <CardDescription className="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
-                        <span className="flex items-center gap-1 text-xs sm:text-sm font-medium">
-                          {getTypeIcon(talk.type)}
-                          {talk.event}
-                        </span>
-                        <span className="hidden sm:inline">•</span>
-                        <span className="flex items-center gap-1 text-xs sm:text-sm">
-                          <Calendar className="h-3 w-3" />
-                          {talk.date}
-                        </span>
-                        <span className="hidden sm:inline">•</span>
-                        <span className="flex items-center gap-1 text-xs sm:text-sm">
-                          <MapPin className="h-3 w-3" />
-                          {talk.location}
-                        </span>
-                      </CardDescription>
+      <section aria-labelledby="recent" className="mb-12 sm:mb-16">
+        <h2 id="recent" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Recent talks</h2>
+        <ul className="space-y-5">
+          {talks.map((talk) => {
+            const TypeIcon = typeIcons[talk.type]
+            return (
+              <li key={talk.title}>
+                <Card className="gap-4">
+                  <CardHeader>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <CardTitle className="text-lg leading-snug sm:text-xl">{talk.title}</CardTitle>
+                      <div className="order-first flex flex-wrap gap-1.5 sm:order-none sm:shrink-0">
+                        <Badge variant="secondary" className="capitalize">
+                          <TypeIcon aria-hidden="true" />
+                          {talk.type}
+                        </Badge>
+                        <Badge variant="outline">{talk.audience}</Badge>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Badge 
-                        variant="secondary" 
-                        className={`text-xs ${getTypeColor(talk.type)}`}
-                      >
-                        {talk.type}
-                      </Badge>
-                      <Badge variant="outline" className="text-xs">
-                        {talk.audience}
-                      </Badge>
-                    </div>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
-                  {talk.description}
+                    <CardDescription className="flex flex-col gap-x-4 gap-y-1 text-sm sm:flex-row sm:flex-wrap">
+                      <span className="font-medium text-foreground">{talk.event}</span>
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="size-3.5" aria-hidden="true" />
+                        {talk.date}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <MapPin className="size-3.5" aria-hidden="true" />
+                        {talk.location}
+                      </span>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="leading-relaxed">{talk.description}</p>
+                    <ul className="flex flex-wrap gap-1.5" aria-label="Topics">
+                      {talk.topics.map((topic) => (
+                        <li key={topic}>
+                          <Badge variant="secondary">{topic}</Badge>
+                        </li>
+                      ))}
+                    </ul>
+                    {talk.links && (
+                      <div className="flex flex-wrap gap-2">
+                        {talk.links.slides && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.slides}>
+                              <FileText aria-hidden="true" />
+                              Slides
+                            </ExternalLink>
+                          </Button>
+                        )}
+                        {talk.links.recording && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.recording}>
+                              <Play aria-hidden="true" />
+                              Recording
+                            </ExternalLink>
+                          </Button>
+                        )}
+                        {talk.links.blog && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.blog}>
+                              <ExternalLinkIcon aria-hidden="true" />
+                              Blog post
+                            </ExternalLink>
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="upcoming" className="mb-12 sm:mb-16">
+        <h2 id="upcoming" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Upcoming</h2>
+        <ul className="space-y-3">
+          {upcomingTalks.map((talk) => (
+            <li key={talk.title} className="flex flex-col justify-between gap-3 rounded-xl border border-dashed p-5 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="font-semibold">{talk.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {talk.event}, {talk.date}, {talk.location}
                 </p>
-                
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {talk.topics.map((topic) => (
-                      <Badge key={topic} variant="secondary" className="text-xs">
-                        {topic}
-                      </Badge>
-                    ))}
-                  </div>
-                  
-                  {talk.links && (
-                    <div className="flex flex-wrap gap-2">
-                      {talk.links.slides && (
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={talk.links.slides} target="_blank" rel="noopener noreferrer">
-                            <FileText className="mr-1 h-3 w-3" />
-                            Slides
-                          </a>
-                        </Button>
-                      )}
-                      {talk.links.recording && (
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={talk.links.recording} target="_blank" rel="noopener noreferrer">
-                            <Play className="mr-1 h-3 w-3" />
-                            Recording
-                          </a>
-                        </Button>
-                      )}
-                      {talk.links.blog && (
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={talk.links.blog} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="mr-1 h-3 w-3" />
-                            Blog Post
-                          </a>
-                        </Button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+              <Badge variant={talk.status === "confirmed" ? "default" : "outline"} className="capitalize">
+                {talk.status}
+              </Badge>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Upcoming Talks */}
-      <section className="mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Upcoming</h2>
-        <div className="space-y-3 sm:space-y-4">
-          {upcomingTalks.map((talk, index) => (
-            <Card key={index} className="border-dashed">
-              <CardContent className="pt-4 sm:pt-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-sm sm:text-base">{talk.title}</h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
-                      {talk.event} • {talk.date} • {talk.location}
-                    </p>
-                  </div>
-                  <Badge 
-                    variant={talk.status === 'confirmed' ? 'default' : 'secondary'}
-                    className="text-xs w-fit"
-                  >
-                    {talk.status}
-                  </Badge>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Speaking Topics */}
-      <section>
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Speaking Topics</h2>
-        <Card>
-          <CardContent className="pt-4 sm:pt-6">
-            <p className="text-xs sm:text-sm text-muted-foreground mb-4">
-              I enjoy speaking about the intersection of technology and communication. Here are some topics I'm passionate about:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-              {speakingTopics.map((topic, index) => (
-                <div key={index} className="flex items-start">
-                  <span className="text-primary mr-2 mt-0.5">•</span>
-                  <span className="text-xs sm:text-sm">{topic}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+      <section aria-labelledby="topics">
+        <h2 id="topics" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Speaking topics</h2>
+        <p className="mb-4 max-w-prose text-muted-foreground">
+          I enjoy speaking about the intersection of technology and communication. Here are some topics I'm passionate about:
+        </p>
+        <BulletList items={speakingTopics} className="grid gap-x-8 sm:grid-cols-2" />
       </section>
     </div>
   )

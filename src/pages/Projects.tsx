@@ -1,7 +1,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, Star, GitFork, FileText, Code, Zap } from "lucide-react"
+import { BulletList } from "@/components/BulletList"
+import { ExternalLink } from "@/components/ExternalLink"
+import { PageHeader } from "@/components/PageHeader"
+import { cn } from "@/lib/utils"
+import { ExternalLink as ExternalLinkIcon, Star, GitFork, FileText, Code, Zap, BookOpen, PenLine, Mail, type LucideIcon } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
 
 interface Project {
@@ -21,6 +25,20 @@ interface Project {
     downloads?: string
   }
   status: "active" | "maintained" | "archived"
+}
+
+const typeIcons: Record<Project["type"], LucideIcon> = {
+  documentation: BookOpen,
+  "open-source": Code,
+  tool: Zap,
+  content: PenLine,
+}
+
+// Status is also written out in text; the dot is only a visual cue.
+const statusDot: Record<Project["status"], string> = {
+  active: "bg-emerald-600 dark:bg-emerald-400",
+  maintained: "bg-amber-500",
+  archived: "bg-muted-foreground",
 }
 
 export default function Projects() {
@@ -150,190 +168,127 @@ export default function Projects() {
     }
   ]
 
-  const getTypeIcon = (type: Project['type']) => {
-    switch (type) {
-      case 'documentation': return <FileText className="h-4 w-4" />
-      case 'open-source': return <Code className="h-4 w-4" />
-      case 'tool': return <Zap className="h-4 w-4" />
-      case 'content': return <FileText className="h-4 w-4" />
-      default: return <Code className="h-4 w-4" />
-    }
-  }
-
-  const getTypeColor = (type: Project['type']) => {
-    switch (type) {
-      case 'documentation': return 'bg-blue-100 text-blue-800'
-      case 'open-source': return 'bg-green-100 text-green-800'
-      case 'tool': return 'bg-purple-100 text-purple-800'
-      case 'content': return 'bg-orange-100 text-orange-800'
-      default: return 'bg-gray-100 text-gray-800'
-    }
-  }
-
-  const getStatusColor = (status: Project['status']) => {
-    switch (status) {
-      case 'active': return 'bg-green-100 text-green-800'
-      case 'maintained': return 'bg-yellow-100 text-yellow-800'
-      case 'archived': return 'bg-gray-100 text-gray-800'
-      default: return 'bg-gray-100 text-gray-800'
-    }
-  }
-
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2">Projects</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          A collection of documentation projects, open-source contributions, and tools I've built to improve developer experience.
-        </p>
-      </div>
+    <div className="mx-auto max-w-4xl">
+      <PageHeader title="Projects">
+        A collection of documentation projects, open-source contributions, and tools I've built to improve developer experience.
+      </PageHeader>
 
-      {/* Featured Projects */}
-      <section className="mb-8 sm:mb-12">
-        <div className="space-y-6 sm:space-y-8">
-          {projects.map((project, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader className="pb-4">
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-2">
-                        {getTypeIcon(project.type)}
-                        <CardTitle className="text-lg sm:text-xl">{project.title}</CardTitle>
-                      </div>
-                      <CardDescription className="text-sm sm:text-base leading-relaxed">
-                        {project.description}
-                      </CardDescription>
-                    </div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <Badge
-                        variant="secondary"
-                        className={`text-xs ${getTypeColor(project.type)}`}
-                      >
-                        {project.type}
+      <ul className="mb-12 space-y-6 sm:mb-16">
+        {projects.map((project) => {
+          const TypeIcon = typeIcons[project.type]
+          return (
+            <li key={project.title}>
+              <Card className="gap-4">
+                <CardHeader>
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <CardTitle as="h2" className="text-lg leading-snug sm:text-xl">{project.title}</CardTitle>
+                    <div className="order-first flex flex-wrap gap-1.5 sm:order-none sm:shrink-0">
+                      <Badge variant="secondary" className="capitalize">
+                        <TypeIcon aria-hidden="true" />
+                        {project.type.replace("-", " ")}
                       </Badge>
-                      <Badge
-                        variant="outline"
-                        className={`text-xs ${getStatusColor(project.status)}`}
-                      >
+                      <Badge variant="outline" className="capitalize">
+                        <span className={cn("size-1.5 rounded-full", statusDot[project.status])} aria-hidden="true" />
                         {project.status}
                       </Badge>
                     </div>
                   </div>
-                </div>
-              </CardHeader>
+                  <CardDescription className="text-base leading-relaxed">{project.description}</CardDescription>
+                </CardHeader>
 
-              <CardContent className="pt-0">
-                <div className="space-y-4">
-                  {/* Technologies */}
+                <CardContent className="space-y-5">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-medium mb-2">Technologies</h4>
-                    <div className="flex flex-wrap gap-1.5">
+                    <h3 className="mb-2 text-sm font-semibold">Technologies</h3>
+                    <ul className="flex flex-wrap gap-1.5">
                       {project.technologies.map((tech) => (
-                        <Badge key={tech} variant="secondary" className="text-xs">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Key Highlights */}
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-medium mb-2">Key Highlights</h4>
-                    <ul className="space-y-1">
-                      {project.highlights.map((highlight, i) => (
-                        <li key={i} className="flex items-start text-xs sm:text-sm">
-                          <span className="text-primary mr-2 mt-0.5">•</span>
-                          <span className="leading-relaxed">{highlight}</span>
+                        <li key={tech}>
+                          <Badge variant="secondary">{tech}</Badge>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  {/* Stats and Links */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t">
-                    {/* Stats */}
+                  <div>
+                    <h3 className="mb-2 text-sm font-semibold">Key highlights</h3>
+                    <BulletList items={project.highlights} className="text-sm sm:text-base" />
+                  </div>
+
+                  <div className="flex flex-col justify-between gap-3 border-t pt-4 sm:flex-row sm:items-center">
                     {project.stats && (
-                      <div className="flex items-center gap-4 text-xs sm:text-sm text-muted-foreground">
+                      <p className="flex items-center gap-4 text-sm text-muted-foreground">
                         {project.stats.stars && (
-                          <span className="flex items-center gap-1">
-                            <Star className="h-3 w-3" />
+                          <span className="flex items-center gap-1.5">
+                            <Star className="size-3.5" aria-hidden="true" />
                             {project.stats.stars}
+                            <span className="sr-only"> stars</span>
                           </span>
                         )}
                         {project.stats.forks && (
-                          <span className="flex items-center gap-1">
-                            <GitFork className="h-3 w-3" />
+                          <span className="flex items-center gap-1.5">
+                            <GitFork className="size-3.5" aria-hidden="true" />
                             {project.stats.forks}
+                            <span className="sr-only"> forks</span>
                           </span>
                         )}
-                        {project.stats.downloads && (
-                          <span className="text-xs sm:text-sm">
-                            {project.stats.downloads} downloads
-                          </span>
-                        )}
-                      </div>
+                        {project.stats.downloads && <span>{project.stats.downloads} downloads</span>}
+                      </p>
                     )}
 
-                    {/* Links */}
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 sm:ml-auto">
                       {project.links.github && (
                         <Button variant="outline" size="sm" asChild>
-                          <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                            <FaGithub className="mr-1 h-3 w-3" />
+                          <ExternalLink href={project.links.github}>
+                            <FaGithub aria-hidden="true" />
                             Code
-                          </a>
+                          </ExternalLink>
                         </Button>
                       )}
                       {project.links.live && (
                         <Button variant="outline" size="sm" asChild>
-                          <a href={project.links.live} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="mr-1 h-3 w-3" />
+                          <ExternalLink href={project.links.live}>
+                            <ExternalLinkIcon aria-hidden="true" />
                             Live
-                          </a>
+                          </ExternalLink>
                         </Button>
                       )}
                       {project.links.article && (
                         <Button variant="outline" size="sm" asChild>
-                          <a href={project.links.article} target="_blank" rel="noopener noreferrer">
-                            <FileText className="mr-1 h-3 w-3" />
+                          <ExternalLink href={project.links.article}>
+                            <FileText aria-hidden="true" />
                             Article
-                          </a>
+                          </ExternalLink>
                         </Button>
                       )}
                     </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
+                </CardContent>
+              </Card>
+            </li>
+          )
+        })}
+      </ul>
 
-      {/* Collaboration CTA */}
-      <Card className="bg-muted/30">
-        <CardHeader>
-          <CardTitle className="text-lg sm:text-xl">Interested in Collaboration?</CardTitle>
-          <CardDescription className="text-sm sm:text-base">
-            I'm always open to working on interesting projects that improve developer experience and technical communication.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Button asChild className="w-full sm:w-auto">
-              <a href="mailto:caitlinhalla@gmail.com?subject=Project Collaboration">
-                Get in Touch
-              </a>
-            </Button>
-            <Button variant="outline" asChild className="w-full sm:w-auto">
-              <a href="https://github.com/caitlinhalla" target="_blank" rel="noopener noreferrer">
-                <FaGithub className="mr-2 h-4 w-4" />
-                View GitHub
-              </a>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <aside aria-labelledby="collaborate" className="rounded-xl border bg-muted/40 p-6 sm:p-8">
+        <h2 id="collaborate" className="text-xl font-semibold tracking-tight">Interested in collaboration?</h2>
+        <p className="mt-2 max-w-prose text-muted-foreground">
+          I'm always open to working on interesting projects that improve developer experience and technical communication.
+        </p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <Button asChild className="w-full sm:w-auto">
+            <a href="mailto:caitlinhalla@gmail.com?subject=Project Collaboration">
+              <Mail aria-hidden="true" />
+              Email about a project
+            </a>
+          </Button>
+          <Button variant="outline" asChild className="w-full sm:w-auto">
+            <ExternalLink href="https://github.com/caitlinhalla">
+              <FaGithub aria-hidden="true" />
+              View GitHub
+            </ExternalLink>
+          </Button>
+        </div>
+      </aside>
     </div>
   )
 }

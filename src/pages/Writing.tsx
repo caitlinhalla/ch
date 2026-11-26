@@ -1,9 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ExternalLink } from "lucide-react"
+import { ExternalLink as ExternalLinkIcon } from "lucide-react"
 import type { BlogPost } from "@/types/BlogPost"
 import { BlogPostCard } from "@/components/BlogPostCard"
+import { ExternalLink } from "@/components/ExternalLink"
+import { PageHeader } from "@/components/PageHeader"
 
 interface BlogPostsByPlatform {
   splunkCommunity: BlogPost[]
@@ -224,68 +225,53 @@ export default function Writing() {
     ]
   }
 
+  const tabs = [
+    { value: "splunkCommunity", label: "Splunk Community", posts: blogPostsByPlatform.splunkCommunity },
+    { value: "splunk", label: "Splunk", posts: blogPostsByPlatform.splunk },
+    { value: "newRelic", label: "New Relic", posts: blogPostsByPlatform.newRelic },
+  ]
+
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2">Writing</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          Developer advocacy, technical content, and insights on making technology accessible.
-        </p>
-      </div>
+    <div className="mx-auto max-w-4xl">
+      <PageHeader title="Writing">
+        Developer advocacy, technical content, and insights on making technology accessible.
+      </PageHeader>
 
       <Tabs defaultValue="splunkCommunity" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="splunkCommunity">Splunk Community</TabsTrigger>
-          <TabsTrigger value="splunk">Splunk</TabsTrigger>
-          <TabsTrigger value="newRelic">New Relic</TabsTrigger>
+        <TabsList aria-label="Publication" className="h-auto w-full flex-wrap justify-start sm:w-fit">
+          {tabs.map((tab) => (
+            <TabsTrigger key={tab.value} value={tab.value} className="min-h-9 px-3">
+              {tab.label}
+              <span className="text-xs font-normal text-muted-foreground">{tab.posts.length}</span>
+            </TabsTrigger>
+          ))}
         </TabsList>
 
-        <TabsContent value="splunkCommunity" className="mt-6">
-          <div className="grid gap-4 sm:gap-6">
-            {blogPostsByPlatform.splunkCommunity.map((post, index) => (
-              <BlogPostCard key={index} post={post} />
-            ))}
-          </div>
-        </TabsContent>
-
-        <TabsContent value="splunk" className="mt-6">
-          <div className="grid gap-4 sm:gap-6">
-            {blogPostsByPlatform.splunk.map((post, index) => (
-              <BlogPostCard key={index} post={post} />
-            ))}
-          </div>
-        </TabsContent>
-
-        <TabsContent value="newRelic" className="mt-6">
-          <div className="grid gap-4 sm:gap-6">
-            {blogPostsByPlatform.newRelic.map((post, index) => (
-              <BlogPostCard key={index} post={post} />
-            ))}
-          </div>
-        </TabsContent>
+        {tabs.map((tab) => (
+          <TabsContent key={tab.value} value={tab.value} className="mt-6">
+            <ul className="grid gap-4 sm:gap-5">
+              {tab.posts.map((post) => (
+                <li key={post.link}>
+                  <BlogPostCard post={post} />
+                </li>
+              ))}
+            </ul>
+          </TabsContent>
+        ))}
       </Tabs>
 
-      <Card className="mt-6 sm:mt-8 bg-muted/30">
-        <CardHeader>
-          <CardTitle className="text-lg sm:text-xl">More Writing</CardTitle>
-          <CardDescription className="text-sm sm:text-base">
-            All my technical content and developer advocacy work:
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            <Button variant="outline" className="w-full justify-start text-sm sm:text-base" asChild>
-              <a href="https://community.splunk.com/t5/forums/recentpostspage/post-type/thread/user-id/269842" target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-4 w-4" />
-                Splunk Blog - All Posts
-              </a>
-            </Button>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-4 leading-relaxed">
-              I write about observability, developer experience, API documentation, and making complex technical concepts accessible to all audiences.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <aside aria-labelledby="more-writing" className="mt-12 rounded-xl border bg-muted/40 p-6 sm:p-8">
+        <h2 id="more-writing" className="text-xl font-semibold tracking-tight">More writing</h2>
+        <p className="mt-2 max-w-prose text-muted-foreground">
+          I write about observability, developer experience, API documentation, and making complex technical concepts accessible to all audiences.
+        </p>
+        <Button variant="outline" className="mt-5" asChild>
+          <ExternalLink href="https://community.splunk.com/t5/forums/recentpostspage/post-type/thread/user-id/269842">
+            <ExternalLinkIcon aria-hidden="true" />
+            All posts on the Splunk Community blog
+          </ExternalLink>
+        </Button>
+      </aside>
     </div>
   )
 }
