@@ -5,7 +5,7 @@ import { BulletList } from "@/components/BulletList"
 import { ExternalLink } from "@/components/ExternalLink"
 import { PageHeader } from "@/components/PageHeader"
 import { cn } from "@/lib/utils"
-import { ExternalLink as ExternalLinkIcon, Star, GitFork, FileText, Code, Zap, BookOpen, PenLine, Mail, type LucideIcon } from "lucide-react"
+import { ExternalLink as ExternalLinkIcon, Star, GitFork, FileText, Code, Zap, BookOpen, PenLine, Mail, Play, type LucideIcon } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
 
 interface Project {
@@ -18,13 +18,14 @@ interface Project {
     live?: string
     github?: string
     article?: string
+    video?: string
   }
   stats?: {
     stars?: number
     forks?: number
     downloads?: string
   }
-  status: "active" | "maintained" | "archived"
+  status: "active" | "complete" | "archived"
 }
 
 const typeIcons: Record<Project["type"], LucideIcon> = {
@@ -37,141 +38,89 @@ const typeIcons: Record<Project["type"], LucideIcon> = {
 // Status is also written out in text; the dot is only a visual cue.
 const statusDot: Record<Project["status"], string> = {
   active: "bg-emerald-600 dark:bg-emerald-400",
-  maintained: "bg-amber-500",
+  complete: "bg-sky-600 dark:bg-sky-400",
   archived: "bg-muted-foreground",
 }
 
 export default function Projects() {
   const projects: Project[] = [
     {
-      title: "Splunk Observability Cloud Documentation",
-      description: "Comprehensive documentation overhaul for Splunk's observability platform, serving 10,000+ developers worldwide with improved navigation, interactive examples, and getting started guides.",
-      type: "documentation",
-      technologies: ["Markdown", "Hugo", "JavaScript", "OpenAPI", "Figma"],
-      highlights: [
-        "Reduced time-to-first-success by 40% for new users",
-        "Implemented docs-as-code workflow with automated testing",
-        "Created interactive API explorer with live examples",
-        "Established style guide adopted across 5 product teams"
-      ],
-      links: {
-        live: "https://docs.splunk.com/observability",
-        article: "https://example.com/blog/docs-overhaul"
-      },
-      status: "active"
-    },
-    {
-      title: "OpenTelemetry Getting Started Guide",
-      description: "Community-driven documentation project to improve the onboarding experience for OpenTelemetry, including hands-on tutorials and real-world examples.",
+      title: "OpenTelemetry documentation contribution",
+      description: "My first open source pull request: on the Language APIs & SDKs page of the OpenTelemetry docs, the word \"status\" now links to the versioning and stability spec that defines it.",
       type: "open-source",
-      technologies: ["Markdown", "Docker", "Python", "Go", "JavaScript"],
+      technologies: ["OpenTelemetry", "Markdown", "Hugo", "Git"],
       highlights: [
-        "Contributed to official OpenTelemetry documentation",
-        "Created language-specific quick start guides",
-        "Developed Docker-based demo environments",
-        "Mentored 15+ new contributors"
+        "Merged into open-telemetry/opentelemetry.io in August 2026",
+        "Hand-written, per OpenTelemetry's policy that a newcomer's first contributions are primarily human-written",
+        "Documented the whole process in public on LinkedIn to encourage other first-time contributors",
       ],
       links: {
-        github: "https://github.com/open-telemetry/opentelemetry.io",
-        live: "https://opentelemetry.io/docs/getting-started/"
+        github: "https://github.com/open-telemetry/opentelemetry.io/pull/10966",
+        article: "https://www.linkedin.com/posts/caitlinhalla_i-submitted-my-first-open-source-pull-request-activity-7488267239155138560-utyP",
       },
-      stats: {
-        stars: 1200,
-        forks: 800
-      },
-      status: "active"
+      status: "complete",
     },
     {
-      title: "API Documentation Linter",
-      description: "CLI tool that analyzes OpenAPI specifications and documentation to identify common issues, inconsistencies, and opportunities for improvement.",
-      type: "tool",
-      technologies: ["Node.js", "TypeScript", "OpenAPI", "CLI", "Jest"],
+      title: "NerdGraph, New Relic's GraphQL API",
+      description: "Four years extending and maintaining NerdGraph, the high-traffic GraphQL API platform behind New Relic, along with the docs, tutorials, and videos that helped people use it.",
+      type: "documentation",
+      technologies: ["Elixir", "GraphQL", "React"],
       highlights: [
-        "Used by 50+ companies to improve API docs quality",
-        "Integrates with CI/CD pipelines for automated checking",
-        "Provides actionable suggestions for improvement",
-        "Supports custom rules and style guides"
+        "Wrote about Chaos Panda, the NerdGraph testing tool that lets internal teams inject latency and failures into GraphQL responses in pre-production",
+        "Contributed to the Unified API team's internal API documentation",
+        "Presented the getting-started video for the NerdGraph API Explorer",
       ],
       links: {
-        github: "https://github.com/example/api-docs-linter",
-        live: "https://www.npmjs.com/package/api-docs-linter"
+        article: "https://web.archive.org/web/20210228224315/https://blog.newrelic.com/engineering/graphql-chaos-engineering/",
+        video: "https://www.youtube.com/watch?v=nPPQNS_AAIU",
       },
-      stats: {
-        downloads: "10K/month",
-        stars: 450,
-        forks: 67
-      },
-      status: "maintained"
+      status: "complete",
     },
     {
-      title: "Technical Writing Template Library",
-      description: "Collection of reusable templates and examples for technical documentation, including API references, user guides, and troubleshooting docs.",
+      title: "Early-career engineering courses at Year One",
+      description: "Scripts and on-camera video lessons that mentor new software engineers through their first year in tech.",
       type: "content",
-      technologies: ["Markdown", "Hugo", "CSS", "JavaScript"],
+      technologies: ["Video scripting", "Curriculum design"],
       highlights: [
-        "150+ ready-to-use templates for common doc types",
-        "Downloaded by 5,000+ technical writers",
-        "Includes style guides and best practices",
-        "Community contributions from 25+ writers"
+        "How to Get Unstuck (with Madecraft, April 2023): recognizing when you're stuck and practical techniques to get moving again",
+        "Tips for Technical Interviewing Success (July 2023): how to prepare for and succeed in technical interviews",
       ],
-      links: {
-        github: "https://github.com/example/tech-writing-templates",
-        live: "https://tech-writing-templates.netlify.app"
-      },
-      stats: {
-        stars: 890,
-        forks: 234
-      },
-      status: "active"
+      links: {},
+      status: "complete",
     },
     {
-      title: "DevRel Content Strategy Framework",
-      description: "Open-source framework for planning and executing developer relations content strategies, including audience research templates and content calendars.",
-      type: "content",
-      technologies: ["Notion", "Airtable", "Markdown", "Figma"],
-      highlights: [
-        "Used by 30+ DevRel teams to plan content",
-        "Includes persona templates and journey mapping",
-        "Featured in DevRel conferences and workshops",
-        "Comprehensive metrics and measurement guides"
-      ],
-      links: {
-        github: "https://github.com/example/devrel-content-framework",
-        article: "https://example.com/blog/devrel-framework"
-      },
-      stats: {
-        stars: 320,
-        forks: 89
-      },
-      status: "maintained"
-    },
-    {
-      title: "Documentation Analytics Dashboard",
-      description: "Custom analytics solution for tracking documentation usage, user journeys, and content performance using modern observability tools.",
+      title: "list_it",
+      description: "A meal-planning app that pulls the ingredients out of recipe URLs and combines them into one shopping list.",
       type: "tool",
-      technologies: ["React", "TypeScript", "D3.js", "OpenTelemetry", "Grafana"],
-      highlights: [
-        "Tracks 50+ metrics across documentation sites",
-        "Provides insights into user behavior and pain points",
-        "Integrates with major documentation platforms",
-        "Used to optimize content based on real usage data"
-      ],
-      links: {
-        github: "https://github.com/example/docs-analytics",
-        article: "https://example.com/blog/docs-analytics"
-      },
-      stats: {
-        stars: 156,
-        forks: 23
-      },
-      status: "active"
-    }
+      technologies: ["TypeScript"],
+      highlights: ["Extracts ingredients automatically from recipe pages", "Aggregates several recipes into a single grocery list"],
+      links: { github: "https://github.com/caitlinhalla/list_it" },
+      status: "active",
+    },
+    {
+      title: "worms_in_space",
+      description: "A playful full-stack app for worms to schedule spacewalks... in space.",
+      type: "open-source",
+      technologies: ["Elixir", "GraphQL", "React"],
+      highlights: ["Elixir GraphQL API with a React front end"],
+      links: { github: "https://github.com/caitlinhalla/worms_in_space" },
+      status: "archived",
+    },
+    {
+      title: "poke-friends",
+      description: "An Elixir and GraphQL app for storing and retrieving a list of friends, built while learning the stack.",
+      type: "open-source",
+      technologies: ["Elixir", "GraphQL"],
+      highlights: ["GraphQL schema and resolvers in Elixir"],
+      links: { github: "https://github.com/caitlinhalla/poke-friends" },
+      status: "archived",
+    },
   ]
 
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Projects">
-        A collection of documentation projects, open-source contributions, and tools I've built to improve developer experience.
+        Open source contributions, API and documentation work, learning content, and things I've built for fun.
       </PageHeader>
 
       <ul className="mb-12 space-y-6 sm:mb-16">
@@ -249,6 +198,14 @@ export default function Projects() {
                           <ExternalLink href={project.links.live}>
                             <ExternalLinkIcon aria-hidden="true" />
                             Live
+                          </ExternalLink>
+                        </Button>
+                      )}
+                      {project.links.video && (
+                        <Button variant="outline" size="sm" asChild>
+                          <ExternalLink href={project.links.video}>
+                            <Play aria-hidden="true" />
+                            Video
                           </ExternalLink>
                         </Button>
                       )}

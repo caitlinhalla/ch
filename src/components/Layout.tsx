@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Link, NavLink, Outlet } from "react-router"
 import { cn } from "@/lib/utils"
 import { FileText, User, PenTool, Menu, Mic, Code, Mail } from "lucide-react"
-import { FaLinkedin } from "react-icons/fa"
+import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { ExternalLink } from "./ExternalLink"
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet"
 
@@ -12,6 +12,12 @@ const navLinks = [
   { to: "/writing", icon: PenTool, label: "Writing" },
   { to: "/speaking", icon: Mic, label: "Speaking" },
   { to: "/projects", icon: Code, label: "Projects" },
+]
+
+const socialLinks = [
+  { href: "https://www.linkedin.com/in/caitlinhalla", label: "LinkedIn" },
+  { href: "https://github.com/caitlinhalla", label: "GitHub" },
+  { href: "https://www.instagram.com/caitlindecodes/", label: "Instagram" },
 ]
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -62,6 +68,9 @@ export default function Layout() {
               <ExternalLink href="https://www.linkedin.com/in/caitlinhalla" className={iconLinkClass} aria-label="LinkedIn">
                 <FaLinkedin className="size-5" aria-hidden="true" />
               </ExternalLink>
+              <ExternalLink href="https://github.com/caitlinhalla" className={iconLinkClass} aria-label="GitHub">
+                <FaGithub className="size-5" aria-hidden="true" />
+              </ExternalLink>
               <a href="mailto:caitlinhalla@gmail.com?subject=Portfolio" className={iconLinkClass} aria-label="Email Caitlin">
                 <Mail className="size-5" aria-hidden="true" />
               </a>
@@ -104,9 +113,20 @@ export default function Layout() {
       <footer className="border-t">
         <div className="container mx-auto flex flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} Caitlin Halla</p>
-          <a href="mailto:caitlinhalla@gmail.com?subject=Portfolio" className="underline-offset-4 hover:text-foreground hover:underline">
-            caitlinhalla@gmail.com
-          </a>
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            {socialLinks.map(({ href, label }) => (
+              <li key={label}>
+                <ExternalLink href={href} className="underline-offset-4 hover:text-foreground hover:underline">
+                  {label}
+                </ExternalLink>
+              </li>
+            ))}
+            <li>
+              <a href="mailto:caitlinhalla@gmail.com?subject=Portfolio" className="underline-offset-4 hover:text-foreground hover:underline">
+                caitlinhalla@gmail.com
+              </a>
+            </li>
+          </ul>
         </div>
       </footer>
     </div>

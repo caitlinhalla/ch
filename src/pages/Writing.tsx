@@ -5,6 +5,7 @@ import type { BlogPost } from "@/types/BlogPost"
 import { BlogPostCard } from "@/components/BlogPostCard"
 import { ExternalLink } from "@/components/ExternalLink"
 import { PageHeader } from "@/components/PageHeader"
+import { formatPostDate } from "@/lib/format"
 
 interface BlogPostsByPlatform {
   splunkCommunity: BlogPost[]
@@ -166,10 +167,74 @@ export default function Writing() {
         "readTime": "Not available",
         "tags": [],
         "link": "https://community.splunk.com/t5/Community-Blog/Let-s-Talk-Terraform/ba-p/700024"
+      },
+      {
+        title: "Kubernetes Horizontal Pod Autoscaling",
+        description: "Scale Kubernetes workloads with Horizontal Pod Autoscaling and confirm it's working with the Kubernetes Navigator in Splunk Observability Cloud.",
+        date: "August 15, 2024",
+        readTime: "Not available",
+        tags: ["kubernetes"],
+        link: "https://community.splunk.com/t5/Community-Blog/Kubernetes-Horizontal-Pod-Autoscaling/ba-p/695886"
+      },       {
+        title: "OpenTelemetry Configuration & Common Problems",
+        description: "A walk through the OpenTelemetry Collector's agent_config.yaml and the configuration problems you're most likely to hit.",
+        date: "August 8, 2024",
+        readTime: "Not available",
+        tags: ["opentelemetry"],
+        link: "https://community.splunk.com/t5/Community-Blog/OpenTelemetry-Configuration-amp-Common-Problems/ba-p/695322"
+      },       {
+        title: "Integrating Kubernetes and Splunk Observability Cloud",
+        description: "Connect a Kubernetes environment to Splunk Observability Cloud using the Splunk Distribution of the OpenTelemetry Collector.",
+        date: "August 1, 2024",
+        readTime: "Not available",
+        tags: ["kubernetes", "opentelemetry"],
+        link: "https://community.splunk.com/t5/Community-Blog/Integrating-Kubernetes-and-Splunk-Observability-Cloud/ba-p/694608"
+      },       {
+        title: "Common Failures in a Kubernetes Environment",
+        description: "The failures Kubernetes environments run into most, as a first step toward anticipating, detecting, and resolving them.",
+        date: "July 25, 2024",
+        readTime: "Not available",
+        tags: ["kubernetes"],
+        link: "https://community.splunk.com/t5/Community-Blog/Common-Failures-in-a-Kubernetes-Environment/ba-p/694338"
+      },       {
+        title: "Detect and Resolve Issues in a Kubernetes Environment",
+        description: "Use Splunk Observability Cloud to make a Kubernetes environment more resilient and find issues faster.",
+        date: "July 25, 2024",
+        readTime: "Not available",
+        tags: ["kubernetes"],
+        link: "https://community.splunk.com/t5/Community-Blog/Detect-and-Resolve-Issues-in-a-Kubernetes-Environment/ba-p/694350"
       }
     ],
     splunk: [
       {
+        title: "Observability That Works: Understand System Failures and Drive Better Business Outcomes",
+        description: "What observability is, how it helps teams understand failures, and how it connects to business outcomes. Co-written with Laiba Siddiqui.",
+        date: "January 22, 2026",
+        readTime: "Not available",
+        tags: ["observability"],
+        link: "https://www.splunk.com/en_us/blog/learn/observability.html"
+      },       {
+        title: "7 Strategic Benefits of Observability for Modern Enterprises",
+        description: "The business case for observability, from faster incident response to better customer experience. Co-written with Austin Chia.",
+        date: "August 15, 2025",
+        readTime: "Not available",
+        tags: ["observability"],
+        link: "https://www.splunk.com/en_us/blog/learn/observability-benefits.html"
+      },       {
+        title: "The Complete Guide to CI/CD Pipeline Monitoring: Metrics, Tools, and Best Practices for Delivery Visibility",
+        description: "Which CI/CD metrics to track, the tools that help, and practices for getting visibility into your delivery pipeline.",
+        date: "July 18, 2025",
+        readTime: "Not available",
+        tags: ["ci/cd", "observability"],
+        link: "https://www.splunk.com/en_us/blog/learn/monitoring-ci-cd.html"
+      },       {
+        title: "Observability as Code: Why You Should Use OaC",
+        description: "How managing monitoring config in version control, for example with Terraform, keeps observability consistent, with tips for adopting it gradually.",
+        date: "July 14, 2025",
+        readTime: "Not available",
+        tags: ["terraform", "observability as code"],
+        link: "https://www.splunk.com/en_us/blog/learn/observability-as-code-oac.html"
+      }, {
         title: "Database Monitoring: The Complete Guide",
         description: "In this comprehensive article, we'll look at the importance of database monitoring.",
         date: "April 23, 2025",
@@ -178,28 +243,28 @@ export default function Writing() {
         link: "https://www.splunk.com/en_us/blog/learn/database-monitoring.html"
       }, {
         title: "API Monitoring Explained: How To Monitor APIs Today",
-        description: "TODO",
+        description: "An explainer on what API monitoring covers, which metrics matter, and how to monitor APIs today.",
         date: "March 26, 2025",
         readTime: "8 min read",
         tags: ["splunk observability cloud"],
         link: "https://www.splunk.com/en_us/blog/learn/api-monitoring.html"
       }, {
         title: "How Logging Works in Kubernetes: Challenges, Approaches, and Solutions for K8s Logging",
-        description: "TODO",
+        description: "How logging works in Kubernetes, the common challenges, and the approaches teams use to collect and manage K8s logs.",
         date: "February 13, 2025",
         readTime: "5 min read",
         tags: ["kubernetes", "k8s", "splunk observability cloud"],
         link: "https://www.splunk.com/en_us/blog/learn/kubernetes-logging.html"
       }, {
         title: "How To Monitor Kubernetes with Splunk Infrastructure Monitoring",
-        description: "TODO",
+        description: "Deploy the Splunk OpenTelemetry Collector with Helm, then troubleshoot with Infrastructure Monitoring navigators, AutoDetect detectors, and APM.",
         date: "February 10, 2025",
         readTime: "6 min read",
         tags: ["kubernetes", "k8s", "splunk observability cloud"],
         link: "https://www.splunk.com/en_us/blog/observability/kubernetes-monitoring-splunk.html"
       }, {
         title: "Kubernetes Monitoring: The Ultimate Guide",
-        description: "TODO",
+        description: "An overview of what to monitor in Kubernetes, why it's hard, and how to get started. Co-written with Laiba Siddiqui.",
         date: "January 31, 2025",
         readTime: "7 min read",
         tags: ["kubernetes", "k8s", "splunk observability cloud"],
@@ -212,7 +277,7 @@ export default function Writing() {
         date: "November 5, 2019",
         readTime: "6 min read",
         tags: ["EarlyCareer", "Development"],
-        link: "https://newrelic.com/blog/nerd-life/early-career-engineer-tips"
+        link: "https://web.archive.org/web/20201127185523/https://blog.newrelic.com/culture/early-career-engineer-tips/"
       },
       {
         title: "Meet Chaos Panda: How New Relic Does Chaos Engineering With the GraphQL API",
@@ -220,15 +285,19 @@ export default function Writing() {
         date: "March 25, 2019",
         readTime: "4 min read",
         tags: ["Testing", "TDD", "Architecture"],
-        link: "https://newrelic.com/blog/how-to-relic/graphql-chaos-engineering"
+        link: "https://web.archive.org/web/20210228224315/https://blog.newrelic.com/engineering/graphql-chaos-engineering/"
       },
     ]
   }
 
+  // Newest first, whatever order the data is in.
+  const newestFirst = (posts: BlogPost[]) =>
+    [...posts].sort((a, b) => formatPostDate(b.date).iso.localeCompare(formatPostDate(a.date).iso))
+
   const tabs = [
-    { value: "splunkCommunity", label: "Splunk Community", posts: blogPostsByPlatform.splunkCommunity },
-    { value: "splunk", label: "Splunk", posts: blogPostsByPlatform.splunk },
-    { value: "newRelic", label: "New Relic", posts: blogPostsByPlatform.newRelic },
+    { value: "splunkCommunity", label: "Splunk Community", posts: newestFirst(blogPostsByPlatform.splunkCommunity) },
+    { value: "splunk", label: "Splunk", posts: newestFirst(blogPostsByPlatform.splunk) },
+    { value: "newRelic", label: "New Relic", posts: newestFirst(blogPostsByPlatform.newRelic) },
   ]
 
   return (

@@ -4,20 +4,25 @@ import { Button } from "@/components/ui/button"
 import { BulletList } from "@/components/BulletList"
 import { ExternalLink } from "@/components/ExternalLink"
 import { PageHeader } from "@/components/PageHeader"
-import { Calendar, MapPin, Users, ExternalLink as ExternalLinkIcon, Play, FileText, Mail, Radio, Presentation, type LucideIcon } from "lucide-react"
+import { YouTubeEmbed } from "@/components/YouTubeEmbed"
+import { Calendar, MapPin, Users, ExternalLink as ExternalLinkIcon, Play, FileText, Mail, Radio, Presentation, Video, GraduationCap, CalendarDays, type LucideIcon } from "lucide-react"
 
 interface Talk {
   title: string
   event: string
   date: string
   location: string
-  type: "conference" | "webinar" | "podcast" | "workshop" | "meetup"
-  audience: string
+  type: "conference" | "webinar" | "podcast" | "workshop" | "meetup" | "video" | "course"
+  /** Optional: who was in the room, e.g. "Splunk customers" */
+  audience?: string
+  /** Optional YouTube video ID to embed */
+  youtubeId?: string
   description: string
   links?: {
     slides?: string
     recording?: string
     blog?: string
+    event?: string
   }
   topics: string[]
 }
@@ -28,121 +33,104 @@ const typeIcons: Record<Talk["type"], LucideIcon> = {
   podcast: Radio,
   workshop: FileText,
   meetup: Users,
+  video: Video,
+  course: GraduationCap,
 }
 
 export default function Speaking() {
   const talks: Talk[] = [
     {
-      title: "Building Developer-First Documentation at Scale",
-      event: "DevDocs Summit 2024",
-      date: "November 2024",
-      location: "San Francisco, CA",
-      type: "conference",
-      audience: "300+ developers",
-      description: "Explored strategies for creating documentation that developers actually want to use, covering everything from information architecture to interactive examples.",
+      title: "SPL It Out: Tokenomics at .conf26",
+      event: "Splunk .conf26",
+      date: "October 2026",
+      location: "Online",
+      type: "video",
+      description: "A short explainer on Tokenomics in Splunk Agent Observability: one view of usage, adoption, and cost across AI coding assistants and LLM providers.",
       links: {
-        slides: "https://example.com/slides",
-        recording: "https://example.com/recording"
+        recording: "https://www.linkedin.com/posts/splunk_spl-it-out-tokenomics-at-conf26-activity-7516196132763492352-KLZG",
       },
-      topics: ["Documentation", "Developer Experience", "API Design"]
+      topics: ["AI Observability", "Cost Management", "LLMs"],
     },
     {
-      title: "Observability Storytelling: Making Metrics Meaningful",
-      event: "ObservabilityCON 2024",
-      date: "October 2024",
-      location: "Virtual",
-      type: "webinar",
-      audience: "500+ attendees",
-      description: "How to transform complex observability data into compelling narratives that drive action and understanding across engineering teams.",
+      title: "SPL It Out: Agent Observability at .conf26",
+      event: "Splunk .conf26",
+      date: "September 2026",
+      location: "Online",
+      type: "video",
+      description: "Observe, evaluate, guardrail: how Splunk Agent Observability helps teams trust what their AI agents do in production.",
       links: {
-        recording: "https://example.com/recording",
-        blog: "https://example.com/blog-post"
+        recording: "https://www.linkedin.com/posts/splunk_spl-it-out-agent-observability-at-conf26-activity-7511122699700785153-O_-c",
       },
-      topics: ["Observability", "Technical Communication", "Data Storytelling"]
+      topics: ["AI Agents", "Observability", "Guardrails"],
     },
     {
-      title: "The Technical Writer's Guide to Developer Relations",
-      event: "Write the Docs Portland",
-      date: "September 2024",
-      location: "Portland, OR",
-      type: "conference",
-      audience: "200+ technical writers",
-      description: "Bridging the gap between technical writing and developer advocacy, sharing practical strategies for writers transitioning into DevRel roles.",
-      links: {
-        slides: "https://example.com/slides"
-      },
-      topics: ["Developer Relations", "Career Development", "Technical Writing"]
-    },
-    {
-      title: "API Documentation That Developers Love",
-      event: "API World 2024",
-      date: "August 2024",
-      location: "San Jose, CA",
-      type: "workshop",
-      audience: "50 participants",
-      description: "Hands-on workshop covering the essential elements of great API documentation, from getting started guides to comprehensive reference materials.",
-      links: {
-        slides: "https://example.com/workshop-materials"
-      },
-      topics: ["API Documentation", "Developer Experience", "Workshop"]
-    },
-    {
-      title: "From Code to Content: Automating Documentation Workflows",
-      event: "Tech Writers of Silicon Valley",
-      date: "July 2024",
-      location: "San Francisco, CA",
-      type: "meetup",
-      audience: "80 attendees",
-      description: "Practical approaches to integrating documentation into CI/CD pipelines and leveraging docs-as-code methodologies for better collaboration.",
-      topics: ["Automation", "Docs-as-Code", "CI/CD"]
-    },
-    {
-      title: "The Future of Technical Communication",
-      event: "DevRel Podcast",
-      date: "June 2024",
-      location: "Podcast",
-      type: "podcast",
-      audience: "10K+ downloads",
-      description: "Discussion about emerging trends in technical communication, the role of AI in documentation, and the evolution of developer advocacy.",
-      links: {
-        recording: "https://example.com/podcast"
-      },
-      topics: ["Future of Work", "AI", "Technical Communication"]
-    }
-  ]
-
-  const upcomingTalks = [
-    {
-      title: "Measuring Developer Experience Through Documentation",
-      event: "DX Summit 2025",
+      title: "Simplifying Observability for Java Microservices in Kubernetes",
+      event: "Splunk hands-on workshop",
       date: "March 2025",
-      location: "Austin, TX",
-      status: "confirmed"
+      location: "Virtual",
+      type: "workshop",
+      description: "Attendees deployed an uninstrumented Java microservices app, installed the Splunk OpenTelemetry Collector, turned on automatic discovery and instrumentation, and explored AlwaysOn Profiling and database query performance. Co-presented with Mike Simon.",
+      links: {
+        event: "https://discover.splunk.com/Simplifying-Observability-for-Java-Microservices-in-Kubernetes-Mar25.html",
+      },
+      topics: ["OpenTelemetry", "Kubernetes", "Java", "APM"],
     },
     {
-      title: "Building Community Through Content",
-      event: "Community Summit",
-      date: "April 2025",
-      location: "Seattle, WA", 
-      status: "proposed"
-    }
+      title: "Observability for Java: Automatic Discovery and Instrumentation in Kubernetes",
+      event: "Splunk interactive workshop series",
+      date: "2025",
+      location: "Virtual",
+      type: "workshop",
+      description: "A follow-up workshop covering the OpenTelemetry Collector, annotation-based auto-instrumentation, APM, profiling, Log Observer Connect, and Real User Monitoring. Co-presented with Mike Simon and Moss Normand.",
+      links: {
+        event: "https://discover.splunk.com/Observability-for-Java-Automatic-Discovery-and-Instrumentation-in-Kubernetes.html",
+      },
+      topics: ["OpenTelemetry", "Kubernetes", "Java", "RUM"],
+    },
+    {
+      title: "Tips for Technical Interviewing Success",
+      event: "Year One",
+      date: "July 2023",
+      location: "Online course",
+      type: "course",
+      description: "A script and video lesson that walks early-career engineers through the technical interview process, with concrete steps to prepare and succeed.",
+      topics: ["Early-Career Engineers", "Interviewing"],
+    },
+    {
+      title: "How to Get Unstuck",
+      event: "Year One and Madecraft",
+      date: "April 2023",
+      location: "Online course",
+      type: "course",
+      description: "A course for newly hired engineers on recognizing when they're stuck, with practical techniques to get moving again and avoid getting stuck in the first place.",
+      topics: ["Early-Career Engineers", "Problem Solving"],
+    },
+    {
+      title: "How to Get Started with NerdGraph API Explorer",
+      event: "New Relic YouTube",
+      date: "May 2020",
+      location: "Online",
+      type: "video",
+      description: "How to query New Relic data through NerdGraph, the company's GraphQL API, using the NerdGraph API Explorer.",
+      youtubeId: "nPPQNS_AAIU",
+      links: { recording: "https://www.youtube.com/watch?v=nPPQNS_AAIU" },
+      topics: ["GraphQL", "APIs", "New Relic"],
+    },
   ]
 
   const speakingTopics = [
-    "API Documentation & Developer Experience",
-    "Technical Writing & Content Strategy",
-    "Developer Relations & Community Building",
-    "Observability & Monitoring",
-    "Docs-as-Code & Automation",
-    "Career Transitions in Tech",
-    "Remote Work & Distributed Teams",
-    "Open Source Documentation"
+    "OpenTelemetry and getting started with observability",
+    "Kubernetes monitoring and troubleshooting",
+    "Observability for AI agents and LLMs",
+    "Developer education and technical writing",
+    "Your first open source contribution",
+    "Career changes into tech, from teacher to engineer",
   ]
 
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Speaking & talks">
-        Sharing insights on technical communication, developer experience, and building better documentation.
+        Workshops, videos, and courses on observability, OpenTelemetry, and growing as an engineer.
       </PageHeader>
 
       <aside aria-labelledby="invite" className="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 p-5 sm:flex-row sm:items-center sm:p-6">
@@ -161,7 +149,7 @@ export default function Speaking() {
       </aside>
 
       <section aria-labelledby="recent" className="mb-12 sm:mb-16">
-        <h2 id="recent" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Recent talks</h2>
+        <h2 id="recent" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Talks, workshops & videos</h2>
         <ul className="space-y-5">
           {talks.map((talk) => {
             const TypeIcon = typeIcons[talk.type]
@@ -176,7 +164,7 @@ export default function Speaking() {
                           <TypeIcon aria-hidden="true" />
                           {talk.type}
                         </Badge>
-                        <Badge variant="outline">{talk.audience}</Badge>
+                        {talk.audience && <Badge variant="outline">{talk.audience}</Badge>}
                       </div>
                     </div>
                     <CardDescription className="flex flex-col gap-x-4 gap-y-1 text-sm sm:flex-row sm:flex-wrap">
@@ -193,6 +181,7 @@ export default function Speaking() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <p className="leading-relaxed">{talk.description}</p>
+                    {talk.youtubeId && <YouTubeEmbed id={talk.youtubeId} title={talk.title} />}
                     <ul className="flex flex-wrap gap-1.5" aria-label="Topics">
                       {talk.topics.map((topic) => (
                         <li key={topic}>
@@ -214,7 +203,15 @@ export default function Speaking() {
                           <Button variant="outline" size="sm" asChild>
                             <ExternalLink href={talk.links.recording}>
                               <Play aria-hidden="true" />
-                              Recording
+                              Watch
+                            </ExternalLink>
+                          </Button>
+                        )}
+                        {talk.links.event && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.event}>
+                              <CalendarDays aria-hidden="true" />
+                              Event page
                             </ExternalLink>
                           </Button>
                         )}
@@ -233,25 +230,6 @@ export default function Speaking() {
               </li>
             )
           })}
-        </ul>
-      </section>
-
-      <section aria-labelledby="upcoming" className="mb-12 sm:mb-16">
-        <h2 id="upcoming" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Upcoming</h2>
-        <ul className="space-y-3">
-          {upcomingTalks.map((talk) => (
-            <li key={talk.title} className="flex flex-col justify-between gap-3 rounded-xl border border-dashed p-5 sm:flex-row sm:items-center">
-              <div>
-                <h3 className="font-semibold">{talk.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {talk.event}, {talk.date}, {talk.location}
-                </p>
-              </div>
-              <Badge variant={talk.status === "confirmed" ? "default" : "outline"} className="capitalize">
-                {talk.status}
-              </Badge>
-            </li>
-          ))}
         </ul>
       </section>
 

@@ -6,9 +6,9 @@ const bio = [
 ]
 
 const focusAreas = [
-  { title: "Documentation", description: "API docs, user guides, tutorials, and technical specifications" },
-  { title: "Tools & Technologies", description: "Docs-as-code, Markdown, Git, REST APIs, and various CMS platforms" },
-  { title: "Methodologies", description: "Agile documentation, information architecture, and user research" },
+  { title: "OpenTelemetry & observability", description: "Getting-started guides, Collector configuration, and certified OpenTelemetry know-how" },
+  { title: "Kubernetes", description: "Monitoring, logging, autoscaling, and troubleshooting clusters with Splunk Observability Cloud" },
+  { title: "Teaching developers", description: "Workshops, videos, and courses, from AI agent observability to your first open source PR" },
 ]
 
 export default function Landing() {
@@ -18,20 +18,20 @@ export default function Landing() {
 
       <section aria-labelledby="intro" className="mb-12 flex flex-col items-center gap-6 sm:mb-16 lg:flex-row lg:gap-10">
         <picture className="shrink-0">
-          <source type="image/avif" srcSet="/images/ch-200.avif 200w, /images/ch-400.avif 400w" sizes="(min-width: 1024px) 192px, (min-width: 640px) 176px, 144px" />
-          <source type="image/webp" srcSet="/images/ch-200.webp 200w, /images/ch-400.webp 400w" sizes="(min-width: 1024px) 192px, (min-width: 640px) 176px, 144px" />
+          <source type="image/avif" srcSet="/images/ch.avif" />
+          <source type="image/webp" srcSet="/images/ch.webp" />
           <img
-            src="/images/ch-400.png"
+            src="/images/ch.png"
             alt="Portrait of Caitlin Halla"
-            width={400}
-            height={400}
+            width={200}
+            height={200}
             fetchPriority="high"
             className="size-36 rounded-full object-cover ring-4 ring-primary/50 ring-offset-4 ring-offset-background sm:size-44 lg:size-48"
           />
         </picture>
         <div className="text-center lg:text-left">
           <h1 id="intro" className="text-4xl font-bold tracking-tight sm:text-5xl">Caitlin Halla</h1>
-          <p className="mt-3 text-xl text-muted-foreground sm:text-2xl">Developer Evangelist, Content Creator</p>
+          <p className="mt-3 text-xl text-muted-foreground sm:text-2xl">Senior Developer Evangelist at Splunk</p>
           <p className="mt-4 max-w-prose text-base sm:text-lg">
             Transforming complex technical concepts into clear, accessible documentation
           </p>

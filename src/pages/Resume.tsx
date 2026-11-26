@@ -3,17 +3,21 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { BulletList } from "@/components/BulletList"
 import { PageHeader } from "@/components/PageHeader"
+import { ExternalLink } from "@/components/ExternalLink"
 import { Building2, Calendar, MapPin } from "lucide-react"
 
 export default function Resume() {
   const experience = [
     {
-      title: "Developer Evangelist",
-      company: "Splunk - a Cisco Company",
-      location: "Portland, OR, USA (Remote)",
-      period: "2024 - Present",
+      title: "Senior Developer Evangelist",
+      company: "Splunk, a Cisco company",
+      location: "Ottawa, ON, Canada (Remote)",
+      period: "2024 – Present",
       description: [
-        "Research and write technical how-to content to guide developers, SREs, and DevOps teams",
+        "Research and write technical how-to content for developers, SREs, and DevOps teams: 30+ posts across the Splunk blog and the Splunk Community blog",
+        "Co-present hands-on workshops on OpenTelemetry auto-instrumentation for Java microservices in Kubernetes",
+        "Explain Splunk Observability launches on video, including Agent Observability and Tokenomics at .conf26",
+        "Contribute to OpenTelemetry documentation upstream",
       ]
     },
     {
@@ -76,10 +80,10 @@ export default function Resume() {
   ]
 
   const skills = {
-    "Documentation Tools": ["Markdown", "reStructuredText", "DITA", "MadCap Flare", "Confluence"],
-    "Technical Skills": ["Git", "REST APIs", "GraphQL", "JSON", "YAML", "Basic HTML/CSS"],
-    "Platforms": ["GitHub", "GitLab", "ReadTheDocs", "Docusaurus", "Jekyll"],
-    "Methodologies": ["Docs-as-Code", "Agile", "Information Architecture", "User Research"]
+    "Observability": ["OpenTelemetry", "Splunk Observability Cloud", "Kubernetes", "APM", "Observability as Code", "Terraform"],
+    "Engineering": ["Elixir", "GraphQL", "Ruby on Rails", "React", "TypeScript", "Python", "Git"],
+    "Developer education": ["Technical blogging", "Hands-on workshops", "Video scripting", "Course design", "Docs-as-code", "Markdown"],
+    "Teaching": ["Curriculum development", "English language learners", "GLAD instruction"],
   }
 
   const education = [
@@ -100,10 +104,12 @@ export default function Resume() {
     }
   ]
 
-  const certifications = [
-    "Certified Professional Technical Communicator (CPTC)",
-    "API Documentation Certification - Documenting APIs Course",
-    "Google Technical Writing Certificate"
+  const certifications: { name: string; issuer: string; year: string; link?: string }[] = [
+    { name: "OpenTelemetry Certified Associate (OTCA)", issuer: "The Linux Foundation", year: "2026", link: "https://www.credly.com/badges/e5516056-6fcc-4a7d-92de-593792db2c5e/public_url" },
+    { name: "Splunk O11y Cloud Certified Metrics User", issuer: "Splunk", year: "2026", link: "https://www.credly.com/badges/1438cfb6-a3a3-438b-81b9-7ffbfecd7624" },
+    { name: "Claude 101", issuer: "Anthropic", year: "2026" },
+    { name: "Preliminary Teaching License, Elementary Multiple Subjects", issuer: "Oregon Teacher Standards and Practices Commission", year: "2023" },
+    { name: "Multiple Subject Teaching Credential, English Learner Authorization", issuer: "California Commission on Teacher Credentialing", year: "2020" },
   ]
 
   const lastCategory = Object.keys(skills).at(-1)
@@ -111,7 +117,7 @@ export default function Resume() {
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Resume">
-        Senior Technical Writer with 10+ years of experience in creating clear, comprehensive documentation for complex software products.
+        Teacher turned software engineer turned developer evangelist. Nine years in tech, building APIs and the content that helps developers use them.
       </PageHeader>
 
       <section aria-labelledby="experience" className="mb-12 sm:mb-16">
@@ -192,7 +198,25 @@ export default function Resume() {
         <h2 id="certifications" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Certifications</h2>
         <Card>
           <CardContent>
-            <BulletList items={certifications} className="text-sm sm:text-base" />
+            <ul className="space-y-5">
+              {certifications.map((cert, index) => (
+                <li key={cert.name}>
+                  <h3 className="font-semibold">
+                    {cert.link ? (
+                      <ExternalLink href={cert.link} className="text-link underline-offset-4 hover:underline">
+                        {cert.name}
+                      </ExternalLink>
+                    ) : (
+                      cert.name
+                    )}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {cert.issuer}, {cert.year}
+                  </p>
+                  {index < certifications.length - 1 && <Separator className="mt-5" />}
+                </li>
+              ))}
+            </ul>
           </CardContent>
         </Card>
       </section>

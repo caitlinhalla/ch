@@ -62,7 +62,7 @@ test-a11y: check-prereqs ## Run Playwright + axe accessibility tests
 
 # Regenerate responsive portrait images from public/ch.png
 .PHONY: portrait
-portrait: check-prereqs ## Regenerate portrait AVIF/WebP/PNG sizes
+portrait: check-prereqs ## Regenerate portrait AVIF/WebP from public/images/ch.png
 	node scripts/portrait.mjs
 
 # Clean build artifacts
