@@ -62,3 +62,18 @@ test("axe scan of the open mobile menu", async ({ page, isMobile }) => {
   const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze()
   expect(violations.map((v) => v.id)).toEqual([])
 })
+
+test("LinkedIn video loads nothing from LinkedIn until played", async ({ page }) => {
+  const linkedInRequests: string[] = []
+  page.on("request", (req) => {
+    if (new URL(req.url()).hostname.endsWith("linkedin.com")) linkedInRequests.push(req.url())
+  })
+  // Don't hit LinkedIn from CI; just confirm the iframe points there.
+  await page.route("**/*linkedin.com/**", (route) => route.fulfill({ body: "" }))
+  await page.goto("/")
+  const play = page.getByRole("button", { name: /Play video: SPL It Out: Agent Observability/ })
+  await expect(play).toBeVisible()
+  expect(linkedInRequests).toEqual([])
+  await play.click()
+  await expect(page.locator('iframe[src*="linkedin.com/embed/feed/update/urn:li:activity:7511122699700785153"]')).toBeVisible()
+})

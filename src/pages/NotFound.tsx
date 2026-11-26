@@ -15,10 +15,10 @@ export default function NotFound() {
   return (
     <div className="mx-auto max-w-xl py-8 text-center">
       <title>Page not found · Caitlin Halla</title>
-      <p className="text-7xl font-bold tracking-tight text-link sm:text-8xl" aria-hidden="true">
+      <p className="font-display text-8xl font-semibold text-link sm:text-9xl" aria-hidden="true">
         404
       </p>
-      <h1 className="mt-4 text-3xl font-bold tracking-tight">Page not found</h1>
+      <h1 className="mt-4 font-display text-4xl font-semibold">Page not found</h1>
       <p className="mt-3 text-muted-foreground">
         This page doesn't exist or has moved. Check the address, or pick a section below.
       </p>

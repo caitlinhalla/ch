@@ -117,21 +117,49 @@ export default function Projects() {
     },
   ]
 
+  const [featured, ...others] = projects
+
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Projects">
         Open source contributions, API and documentation work, learning content, and things I've built for fun.
       </PageHeader>
 
+      <section aria-labelledby="featured" className="mb-10 rounded-2xl bg-muted/60 p-6 sm:p-8">
+        <p className="text-sm font-medium text-muted-foreground">Featured, open source</p>
+        <h2 id="featured" className="mt-1 font-display text-2xl leading-tight font-semibold sm:text-3xl">{featured.title}</h2>
+        <p className="mt-3 max-w-prose text-base leading-relaxed sm:text-lg sm:leading-relaxed">{featured.description}</p>
+        <BulletList items={featured.highlights} className="mt-4 max-w-prose" />
+        <div className="mt-6 flex flex-wrap gap-2">
+          {featured.links.github && (
+            <Button asChild>
+              <ExternalLink href={featured.links.github}>
+                <FaGithub aria-hidden="true" />
+                View the pull request
+              </ExternalLink>
+            </Button>
+          )}
+          {featured.links.article && (
+            <Button variant="outline" asChild>
+              <ExternalLink href={featured.links.article}>
+                <FileText aria-hidden="true" />
+                Read how it went
+              </ExternalLink>
+            </Button>
+          )}
+        </div>
+      </section>
+
+      <h2 className="mb-5 font-display text-2xl font-semibold sm:text-3xl">More projects</h2>
       <ul className="mb-12 space-y-6 sm:mb-16">
-        {projects.map((project) => {
+        {others.map((project) => {
           const TypeIcon = typeIcons[project.type]
           return (
             <li key={project.title}>
               <Card className="gap-4">
                 <CardHeader>
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                    <CardTitle as="h2" className="text-lg leading-snug sm:text-xl">{project.title}</CardTitle>
+                    <CardTitle as="h3" className="text-lg leading-snug sm:text-xl">{project.title}</CardTitle>
                     <div className="order-first flex flex-wrap gap-1.5 sm:order-none sm:shrink-0">
                       <Badge variant="secondary" className="capitalize">
                         <TypeIcon aria-hidden="true" />
@@ -148,7 +176,7 @@ export default function Projects() {
 
                 <CardContent className="space-y-5">
                   <div>
-                    <h3 className="mb-2 text-sm font-semibold">Technologies</h3>
+                    <h4 className="mb-2 text-sm font-semibold">Technologies</h4>
                     <ul className="flex flex-wrap gap-1.5">
                       {project.technologies.map((tech) => (
                         <li key={tech}>
@@ -159,10 +187,11 @@ export default function Projects() {
                   </div>
 
                   <div>
-                    <h3 className="mb-2 text-sm font-semibold">Key highlights</h3>
+                    <h4 className="mb-2 text-sm font-semibold">Key highlights</h4>
                     <BulletList items={project.highlights} className="text-sm sm:text-base" />
                   </div>
 
+                  {(project.stats || Object.keys(project.links).length > 0) && (
                   <div className="flex flex-col justify-between gap-3 border-t pt-4 sm:flex-row sm:items-center">
                     {project.stats && (
                       <p className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -219,6 +248,7 @@ export default function Projects() {
                       )}
                     </div>
                   </div>
+                  )}
                 </CardContent>
               </Card>
             </li>
@@ -227,7 +257,7 @@ export default function Projects() {
       </ul>
 
       <aside aria-labelledby="collaborate" className="rounded-xl border bg-muted/40 p-6 sm:p-8">
-        <h2 id="collaborate" className="text-xl font-semibold tracking-tight">Interested in collaboration?</h2>
+        <h2 id="collaborate" className="font-display text-xl font-semibold">Interested in collaboration?</h2>
         <p className="mt-2 max-w-prose text-muted-foreground">
           I'm always open to working on interesting projects that improve developer experience and technical communication.
         </p>

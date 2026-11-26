@@ -121,7 +121,7 @@ export default function Resume() {
       </PageHeader>
 
       <section aria-labelledby="experience" className="mb-12 sm:mb-16">
-        <h2 id="experience" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Experience</h2>
+        <h2 id="experience" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Experience</h2>
         <ol className="space-y-5">
           {experience.map((job) => (
             <li key={`${job.company}-${job.period}`}>
@@ -155,7 +155,7 @@ export default function Resume() {
       </section>
 
       <section aria-labelledby="skills" className="mb-12 sm:mb-16">
-        <h2 id="skills" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Skills</h2>
+        <h2 id="skills" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Skills</h2>
         <Card>
           <CardContent className="space-y-5">
             {Object.entries(skills).map(([category, items]) => (
@@ -176,7 +176,7 @@ export default function Resume() {
       </section>
 
       <section aria-labelledby="education" className="mb-12 sm:mb-16">
-        <h2 id="education" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Education</h2>
+        <h2 id="education" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Education</h2>
         <Card>
           <CardContent>
             <ul className="space-y-5">
@@ -195,7 +195,7 @@ export default function Resume() {
       </section>
 
       <section aria-labelledby="certifications">
-        <h2 id="certifications" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Certifications</h2>
+        <h2 id="certifications" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Certifications</h2>
         <Card>
           <CardContent>
             <ul className="space-y-5">

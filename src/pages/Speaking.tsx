@@ -5,6 +5,7 @@ import { BulletList } from "@/components/BulletList"
 import { ExternalLink } from "@/components/ExternalLink"
 import { PageHeader } from "@/components/PageHeader"
 import { YouTubeEmbed } from "@/components/YouTubeEmbed"
+import { LinkedInVideo } from "@/components/LinkedInVideo"
 import { Calendar, MapPin, Users, ExternalLink as ExternalLinkIcon, Play, FileText, Mail, Radio, Presentation, Video, GraduationCap, CalendarDays, type LucideIcon } from "lucide-react"
 
 interface Talk {
@@ -17,6 +18,8 @@ interface Talk {
   audience?: string
   /** Optional YouTube video ID to embed */
   youtubeId?: string
+  /** Optional LinkedIn post activity ID; these are featured at the top of the page */
+  linkedinActivityId?: string
   description: string
   links?: {
     slides?: string
@@ -45,6 +48,7 @@ export default function Speaking() {
       date: "October 2026",
       location: "Online",
       type: "video",
+      linkedinActivityId: "7516196132763492352",
       description: "A short explainer on Tokenomics in Splunk Agent Observability: one view of usage, adoption, and cost across AI coding assistants and LLM providers.",
       links: {
         recording: "https://www.linkedin.com/posts/splunk_spl-it-out-tokenomics-at-conf26-activity-7516196132763492352-KLZG",
@@ -57,6 +61,7 @@ export default function Speaking() {
       date: "September 2026",
       location: "Online",
       type: "video",
+      linkedinActivityId: "7511122699700785153",
       description: "Observe, evaluate, guardrail: how Splunk Agent Observability helps teams trust what their AI agents do in production.",
       links: {
         recording: "https://www.linkedin.com/posts/splunk_spl-it-out-agent-observability-at-conf26-activity-7511122699700785153-O_-c",
@@ -118,6 +123,9 @@ export default function Speaking() {
     },
   ]
 
+  const featured = talks.flatMap(({ linkedinActivityId, ...talk }) => (linkedinActivityId ? [{ ...talk, linkedinActivityId }] : []))
+  const others = talks.filter((talk) => !talk.linkedinActivityId)
+
   const speakingTopics = [
     "OpenTelemetry and getting started with observability",
     "Kubernetes monitoring and troubleshooting",
@@ -148,10 +156,29 @@ export default function Speaking() {
         </Button>
       </aside>
 
+      <section aria-labelledby="featured" className="mb-12 sm:mb-16">
+        <h2 id="featured" className="mb-2 font-display text-2xl font-semibold sm:text-3xl">Featured: SPL It Out at .conf26</h2>
+        <p className="mb-6 max-w-prose text-muted-foreground">
+          Two short videos I filmed with Splunk at .conf26, explaining new Agent Observability features.
+        </p>
+        <ul className="grid gap-8 sm:grid-cols-2">
+          {featured.map((talk) => (
+            <li key={talk.title} className="flex flex-col gap-4">
+              <LinkedInVideo activityId={talk.linkedinActivityId} title={talk.title} className="max-w-xs" showTitle={false} />
+              <div className="max-w-xs">
+                <h3 className="text-lg leading-snug font-semibold">{talk.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{talk.date}</p>
+                <p className="mt-2 leading-relaxed">{talk.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="recent" className="mb-12 sm:mb-16">
-        <h2 id="recent" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Talks, workshops & videos</h2>
+        <h2 id="recent" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Workshops, courses & videos</h2>
         <ul className="space-y-5">
-          {talks.map((talk) => {
+          {others.map((talk) => {
             const TypeIcon = typeIcons[talk.type]
             return (
               <li key={talk.title}>
@@ -234,7 +261,7 @@ export default function Speaking() {
       </section>
 
       <section aria-labelledby="topics">
-        <h2 id="topics" className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">Speaking topics</h2>
+        <h2 id="topics" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Speaking topics</h2>
         <p className="mb-4 max-w-prose text-muted-foreground">
           I enjoy speaking about the intersection of technology and communication. Here are some topics I'm passionate about:
         </p>

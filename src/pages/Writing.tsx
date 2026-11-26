@@ -294,6 +294,10 @@ export default function Writing() {
   const newestFirst = (posts: BlogPost[]) =>
     [...posts].sort((a, b) => formatPostDate(b.date).iso.localeCompare(formatPostDate(a.date).iso))
 
+  // Shown above the tabs as well as in its own tab.
+  const featured = blogPostsByPlatform.splunk.find((post) => post.link.endsWith("/learn/kubernetes-monitoring.html"))
+  const featuredDate = featured && formatPostDate(featured.date)
+
   const tabs = [
     { value: "splunkCommunity", label: "Splunk Community", posts: newestFirst(blogPostsByPlatform.splunkCommunity) },
     { value: "splunk", label: "Splunk", posts: newestFirst(blogPostsByPlatform.splunk) },
@@ -305,6 +309,23 @@ export default function Writing() {
       <PageHeader title="Writing">
         Developer advocacy, technical content, and insights on making technology accessible.
       </PageHeader>
+
+      {featured && featuredDate && (
+        <section aria-labelledby="featured" className="mb-10 rounded-2xl bg-muted/60 p-6 sm:p-8">
+          <p className="text-sm font-medium text-muted-foreground">Featured article, Splunk blog</p>
+          <h2 id="featured" className="mt-1 font-display text-2xl leading-tight font-semibold sm:text-3xl">{featured.title}</h2>
+          <p className="mt-3 max-w-prose text-base leading-relaxed sm:text-lg sm:leading-relaxed">{featured.description}</p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            <time dateTime={featuredDate.iso}>{featuredDate.label}</time>, {featured.readTime}
+          </p>
+          <Button asChild className="mt-5">
+            <ExternalLink href={featured.link}>
+              <ExternalLinkIcon aria-hidden="true" />
+              Read the guide
+            </ExternalLink>
+          </Button>
+        </section>
+      )}
 
       <Tabs defaultValue="splunkCommunity" className="w-full">
         <TabsList aria-label="Publication" className="h-auto w-full flex-wrap justify-start sm:w-fit">
@@ -330,7 +351,7 @@ export default function Writing() {
       </Tabs>
 
       <aside aria-labelledby="more-writing" className="mt-12 rounded-xl border bg-muted/40 p-6 sm:p-8">
-        <h2 id="more-writing" className="text-xl font-semibold tracking-tight">More writing</h2>
+        <h2 id="more-writing" className="font-display text-xl font-semibold">More writing</h2>
         <p className="mt-2 max-w-prose text-muted-foreground">
           I write about observability, developer experience, API documentation, and making complex technical concepts accessible to all audiences.
         </p>

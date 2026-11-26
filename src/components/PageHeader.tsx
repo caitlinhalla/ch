@@ -7,7 +7,7 @@ export function PageHeader({ title, children }: { title: string; children?: Reac
   return (
     <header className="mb-8 sm:mb-10">
       <title>{`${title} · ${SITE_NAME}`}</title>
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <h1 className="font-display text-4xl font-semibold sm:text-5xl">{title}</h1>
       {children && <p className="mt-3 max-w-prose text-base text-muted-foreground sm:text-lg">{children}</p>}
     </header>
   )
