@@ -17,14 +17,18 @@ export default function Landing() {
       <title>Caitlin Halla · Developer Evangelist</title>
 
       <section aria-labelledby="intro" className="mb-12 flex flex-col items-center gap-6 sm:mb-16 lg:flex-row lg:gap-10">
-        <img
-          src="/images/ch.png"
-          alt="Portrait of Caitlin Halla"
-          width={200}
-          height={200}
-          fetchPriority="high"
-          className="size-36 shrink-0 rounded-full object-cover ring-4 ring-primary/50 ring-offset-4 ring-offset-background sm:size-44 lg:size-48"
-        />
+        <picture className="shrink-0">
+          <source type="image/avif" srcSet="/images/ch-200.avif 200w, /images/ch-400.avif 400w" sizes="(min-width: 1024px) 192px, (min-width: 640px) 176px, 144px" />
+          <source type="image/webp" srcSet="/images/ch-200.webp 200w, /images/ch-400.webp 400w" sizes="(min-width: 1024px) 192px, (min-width: 640px) 176px, 144px" />
+          <img
+            src="/images/ch-400.png"
+            alt="Portrait of Caitlin Halla"
+            width={400}
+            height={400}
+            fetchPriority="high"
+            className="size-36 rounded-full object-cover ring-4 ring-primary/50 ring-offset-4 ring-offset-background sm:size-44 lg:size-48"
+          />
+        </picture>
         <div className="text-center lg:text-left">
           <h1 id="intro" className="text-4xl font-bold tracking-tight sm:text-5xl">Caitlin Halla</h1>
           <p className="mt-3 text-xl text-muted-foreground sm:text-2xl">Developer Evangelist, Content Creator</p>

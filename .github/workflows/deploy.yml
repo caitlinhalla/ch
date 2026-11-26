@@ -6,7 +6,11 @@ on:
   workflow_dispatch: # Allow manual triggering
 
 jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: check
     runs-on: ubuntu-latest
     
     steps:

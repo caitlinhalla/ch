@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Link, NavLink, Outlet } from "react-router"
 import { cn } from "@/lib/utils"
-import { FileText, User, PenTool, Menu, X, Mic, Code, Mail } from "lucide-react"
+import { FileText, User, PenTool, Menu, Mic, Code, Mail } from "lucide-react"
 import { FaLinkedin } from "react-icons/fa"
 import { ExternalLink } from "./ExternalLink"
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet"
 
 const navLinks = [
   { to: "/", icon: User, label: "About" },
@@ -27,13 +28,6 @@ const iconLinkClass =
 export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  // Close the mobile menu with Escape (links close it on click).
-  useEffect(() => {
-    if (!mobileMenuOpen) return
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileMenuOpen(false)
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [mobileMenuOpen])
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -71,33 +65,35 @@ export default function Layout() {
               <a href="mailto:caitlinhalla@gmail.com?subject=Portfolio" className={iconLinkClass} aria-label="Email Caitlin">
                 <Mail className="size-5" aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                className={cn(iconLinkClass, "md:hidden")}
-                onClick={() => setMobileMenuOpen((open) => !open)}
-                aria-expanded={mobileMenuOpen}
-                aria-controls="mobile-nav"
-                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              >
-                {mobileMenuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
-              </button>
+              <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                <SheetTrigger className={cn(iconLinkClass, "md:hidden")} aria-label="Open menu">
+                  <Menu className="size-5" aria-hidden="true" />
+                </SheetTrigger>
+                <SheetContent>
+                  <SheetTitle>Caitlin Halla</SheetTitle>
+                  <SheetDescription className="sr-only">Site navigation</SheetDescription>
+                  <nav aria-label="Main">
+                    <ul className="space-y-1">
+                      {navLinks.map(({ to, icon: Icon, label }) => (
+                        <li key={to}>
+                          <NavLink
+                            to={to}
+                            end={to === "/"}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={(s) => cn(navLinkClass(s), "gap-3 py-3 text-base")}
+                          >
+                            <Icon className="size-5" aria-hidden="true" />
+                            {label}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </SheetContent>
+              </Sheet>
             </div>
           </div>
 
-          {mobileMenuOpen && (
-            <nav id="mobile-nav" aria-label="Main" className="border-t pb-3 pt-2 md:hidden">
-              <ul className="space-y-1">
-                {navLinks.map(({ to, icon: Icon, label }) => (
-                  <li key={to}>
-                    <NavLink to={to} end={to === "/"} onClick={() => setMobileMenuOpen(false)} className={(s) => cn(navLinkClass(s), "gap-3 py-3 text-base")}>
-                      <Icon className="size-5" aria-hidden="true" />
-                      {label}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
         </div>
       </header>
 

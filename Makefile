@@ -16,7 +16,7 @@ NC := \033[0m # No Color
 .PHONY: help
 help: ## Show this help message
 	@echo "$(BLUE)Available targets:$(NC)"
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(GREEN)%-20s$(NC) %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(GREEN)%-20s$(NC) %s\n", $$1, $$2}'
 
 # Prerequisites check
 .PHONY: check-prereqs
@@ -48,6 +48,22 @@ build: check-prereqs ## Build the Vite application
 	@echo "$(BLUE)Building application...$(NC)"
 	yarn run build
 	@echo "$(GREEN)Build completed$(NC)"
+
+# Lint (ESLint incl. jsx-a11y rules)
+.PHONY: lint
+lint: check-prereqs ## Run ESLint, including accessibility rules
+	yarn lint
+
+# Accessibility tests (axe + keyboard checks against the production build)
+.PHONY: test-a11y
+test-a11y: check-prereqs ## Run Playwright + axe accessibility tests
+	yarn playwright install chromium
+	yarn test:a11y
+
+# Regenerate responsive portrait images from public/ch.png
+.PHONY: portrait
+portrait: check-prereqs ## Regenerate portrait AVIF/WebP/PNG sizes
+	node scripts/portrait.mjs
 
 # Clean build artifacts
 .PHONY: clean
