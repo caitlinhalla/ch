@@ -64,7 +64,7 @@ The project follows a standard Vite + React template structure:
 - Shared components: `PageHeader` (h1 + per-page `<title>`), `ExternalLink` (new tab + screen-reader hint), `BulletList`, `YouTubeEmbed` (click-to-load, youtube-nocookie), `LinkedInVideo` (click-to-load embed of a native LinkedIn video post, by activity ID)
 - Type: Atkinson Hyperlegible Next for body/UI; Fraunces (SOFT axis) via the `font-display` class for page and section headings only, not card titles
 - Each content page leads with one featured item (home + Speaking: .conf26 videos; Writing: Kubernetes Monitoring guide; Projects: OpenTelemetry PR). Home testimonials are verbatim excerpts of public LinkedIn recommendations
-- Images: `public/ch.png` is the favicon artwork; the portrait is `public/images/ch.png` (`make portrait` regenerates 1x/2x AVIF/WebP; the source is only 200px, so replace it with a 416px+ photo). vite-plugin-image-optimizer recompresses images at build
+- Images: `public/ch.png` is the favicon artwork; the portrait is `public/images/ch.png` (`make portrait` regenerates 1x/2x AVIF/WebP; the source is her 460px GitHub avatar; any replacement should be 416px+). vite-plugin-image-optimizer recompresses images at build
 - Content must be real and verifiable: no placeholder talks/projects. Removed New Relic blog posts are linked via the Wayback Machine
 - Yarn 4, pinned via `yarnPath` (`.yarn/releases/`) so it runs without corepack; `nodeLinker: node-modules` (no Plug'n'Play)
 - Yarn's `npmMinimalAgeGate` (1 day) refuses package versions published in the last 24h; when upgrading, pick versions older than that (`npx npm-check-updates -u --cooldown 1`)
