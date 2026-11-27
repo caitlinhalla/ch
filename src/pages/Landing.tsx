@@ -1,71 +1,198 @@
-import { Card } from "@/components/ui/card"
+import { Link } from "react-router"
+import { Award, GitPullRequest, PenLine, Video, type LucideIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { ExternalLink } from "@/components/ExternalLink"
+import { LinkedInVideo } from "@/components/LinkedInVideo"
+
+interface Highlight {
+  icon: LucideIcon
+  text: string
+  href: string
+  /** Internal route (rendered with the router) vs external link */
+  internal?: boolean
+}
+
+const highlights: Highlight[] = [
+  { icon: Video, text: "Explaining Agent Observability and Tokenomics on camera at Splunk .conf26", href: "#featured", internal: true },
+  { icon: Award, text: "OpenTelemetry Certified Associate", href: "https://www.credly.com/badges/e5516056-6fcc-4a7d-92de-593792db2c5e/public_url" },
+  { icon: GitPullRequest, text: "Contributor to the OpenTelemetry docs", href: "https://github.com/open-telemetry/opentelemetry.io/pull/10966" },
+  { icon: PenLine, text: "30+ technical articles for Splunk and New Relic", href: "/writing", internal: true },
+]
+
+const journey = [
+  {
+    years: "2012–2015",
+    role: "Teacher, San Rafael City Schools",
+    detail: "Taught classes where most students were English language learners, and built our grade-level curriculum from scratch.",
+  },
+  {
+    years: "2017",
+    role: "Epicodus, then Zapproved",
+    detail: "Learned to code, joined Zapproved as an intern, and became a founding member of its Core systems team.",
+  },
+  {
+    years: "2018–2022",
+    role: "Senior Software Engineer, New Relic",
+    detail: "Built NerdGraph, New Relic's GraphQL API, plus the docs, videos, and talks that taught people to use it.",
+  },
+  {
+    years: "2022–2023",
+    role: "Senior Software Engineer, Year One",
+    detail: "Wrote and filmed courses that mentor engineers through their first year in tech.",
+  },
+  {
+    years: "2024–now",
+    role: "Senior Developer Evangelist, Splunk",
+    detail: "Articles, hands-on workshops, and videos on OpenTelemetry, Kubernetes, and observability for AI agents.",
+  },
+]
+
+const testimonials = [
+  {
+    quote: "Her background as a teacher was evident and helped her be particularly successful in sharing knowledge in formal and informal settings.",
+    name: "Caryn Baudoux",
+    context: "Her manager at New Relic",
+  },
+  {
+    quote: "Caitlin has achieved and shown more promise in her first year of software development than many other developers that I know.",
+    name: "Ryan Green",
+    context: "Her mentor at Zapproved",
+  },
+]
+
+const focusAreas = [
+  { title: "OpenTelemetry & observability", description: "Getting-started guides, Collector configuration, and certified OpenTelemetry know-how" },
+  { title: "Kubernetes", description: "Monitoring, logging, autoscaling, and troubleshooting clusters with Splunk Observability Cloud" },
+  { title: "Teaching developers", description: "Workshops, videos, and courses, from AI agent observability to your first open source PR" },
+]
+
+const sectionHeading = "mb-5 font-display text-2xl font-semibold sm:text-3xl"
 
 export default function Landing() {
   return (
-    <div className="max-w-4xl mx-auto">
-      {/* Hero Section */}
-      <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-8 mb-8 sm:mb-12">
-        <div className="flex-shrink-0">
+    <div className="mx-auto max-w-4xl">
+      <title>Caitlin Halla · Developer Evangelist</title>
+
+      <section aria-labelledby="intro" className="mb-14 grid items-center gap-8 sm:mb-20 md:grid-cols-[1fr_auto] md:gap-12">
+        <div>
+          <h1 id="intro" className="font-display text-5xl font-semibold sm:text-6xl lg:text-7xl">Caitlin Halla</h1>
+          <p className="mt-3 text-lg font-medium text-link sm:text-xl">Senior Developer Evangelist at Splunk</p>
+          <p className="mt-5 max-w-xl text-xl leading-snug sm:text-2xl sm:leading-snug">
+            I make hard technical things feel simple, whether that's OpenTelemetry, Kubernetes, or observability for AI agents.
+          </p>
+          <ul className="mt-7 grid gap-2.5 sm:grid-cols-2" aria-label="Highlights">
+            {highlights.map(({ icon: Icon, text, href, internal }) => {
+              const content = (
+                <>
+                  <Icon className="mt-0.5 size-4 shrink-0 text-link" aria-hidden="true" />
+                  <span className="underline-offset-4 group-hover:underline">{text}</span>
+                </>
+              )
+              const linkClass = "group flex gap-2.5 text-sm leading-snug sm:text-base"
+              return (
+                <li key={text}>
+                  {internal ? (
+                    href.startsWith("#") ? (
+                      <a href={href} className={linkClass}>{content}</a>
+                    ) : (
+                      <Link to={href} className={linkClass}>{content}</Link>
+                    )
+                  ) : (
+                    <ExternalLink href={href} className={linkClass}>{content}</ExternalLink>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <picture className="order-first justify-self-center md:order-none">
+          <source type="image/avif" srcSet="/images/ch.avif 1x, /images/ch@2x.avif 2x" />
+          <source type="image/webp" srcSet="/images/ch.webp 1x, /images/ch@2x.webp 2x" />
           <img
             src="/images/ch.png"
-            alt="Caitlin Halla"
-            className="w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-full object-cover border-4 border-primary/40 shadow-[0_0_20px_rgba(182,202,202,0.3)]"
+            alt="Portrait of Caitlin Halla"
+            width={208}
+            height={208}
+            fetchPriority="high"
+            className="size-36 rounded-full object-cover ring-4 ring-primary/50 ring-offset-4 ring-offset-background sm:size-44 md:size-52"
           />
-        </div>
-        <div className="flex-1 text-center lg:text-left">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2">Caitlin Halla</h1>
-          <p className="text-lg sm:text-xl text-muted-foreground mb-3 sm:mb-4">Developer Evangelist, Content Creator</p>
-          <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 max-w-2xl">
-            Transforming complex technical concepts into clear, accessible documentation
-          </p>
-        </div>
-      </div>
+        </picture>
+      </section>
 
-      {/* Bio Section */}
-      <Card className="p-4 sm:p-6 lg:p-8 mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4">About Me</h2>
-        <div className="prose prose-slate max-w-none text-sm sm:text-base">
-          <p className="text-muted-foreground mb-4">
-            I've always loved making tricky topics feel simple. Whether I'm explaining photosynthesis to kindergarteners (true story), walking
-            through a complex API integration, or writing a blog post about Kubernetes monitoring, my goal is the same: help people understand
-            and move forward with confidence.</p>
-          <p className="text-muted-foreground mb-4">
-            Over the past few years, I've gone from building production systems to building content around them. At New Relic, I worked on
-            the company's GraphQL API (NerdGraph) using Elixir, and created a ton of supporting docs and tutorials to help users navigate
-            its complexity. I saw firsthand how better communication—both written and technical—could completely transform the user experience.</p>
-          <p className="text-muted-foreground mb-4">
-            More recently, I've been a Developer Evangelist at Splunk, where I've published 30+ technical blogs, led workshops, and created
-            guides on everything from OpenTelemetry to troubleshooting distributed systems. I love digging into new technologies and finding
-            the clearest way to explain them.
-          </p>
-          <p className="text-muted-foreground mb-4">
-            These days, I focus on technical writing, developer education, and making documentation that's actually enjoyable to read. If you're
-            into clear communication, great docs, and empowering users, we'll probably get along.
-          </p>
+      <section id="featured" aria-labelledby="featured-heading" className="mb-14 scroll-mt-24 sm:mb-20">
+        <div className="grid items-center gap-8 rounded-2xl bg-muted/60 p-5 sm:p-8 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-10">
+          <LinkedInVideo
+            activityId="7511122699700785153"
+            title="SPL It Out: Agent Observability at .conf26"
+            className="mx-auto max-w-[17rem]"
+          />
+          <div>
+            <p className="text-sm font-medium text-muted-foreground">Featured video, Splunk .conf26</p>
+            <h2 id="featured-heading" className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
+              Observe, evaluate, guardrail
+            </h2>
+            <p className="mt-3 max-w-prose leading-relaxed">
+              A short explainer on how Splunk Agent Observability helps teams trust what their AI agents do in production. It's one of my two "SPL It Out" videos from .conf26.
+            </p>
+            <Button asChild variant="outline" className="mt-5">
+              <Link to="/speaking">See all talks and videos</Link>
+            </Button>
+          </div>
         </div>
-      </Card>
+      </section>
 
-      {/* Key Skills */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        <Card className="p-4 sm:p-6">
-          <h3 className="font-semibold mb-2 text-sm sm:text-base">Documentation</h3>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            API docs, user guides, tutorials, and technical specifications
-          </p>
-        </Card>
-        <Card className="p-4 sm:p-6">
-          <h3 className="font-semibold mb-2 text-sm sm:text-base">Tools & Technologies</h3>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Docs-as-code, Markdown, Git, REST APIs, and various CMS platforms
-          </p>
-        </Card>
-        <Card className="p-4 sm:p-6 sm:col-span-2 lg:col-span-1">
-          <h3 className="font-semibold mb-2 text-sm sm:text-base">Methodologies</h3>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Agile documentation, information architecture, and user research
-          </p>
-        </Card>
-      </div>
+      <section aria-labelledby="journey" className="mb-14 sm:mb-20">
+        <h2 id="journey" className={sectionHeading}>From the classroom to developer relations</h2>
+        <p className="mb-8 max-w-prose text-base leading-relaxed sm:text-lg sm:leading-relaxed">
+          I've always loved making tricky topics feel simple. Whether I'm explaining photosynthesis to kindergarteners (true story), walking through a complex API integration, or writing about Kubernetes monitoring, the goal is the same: help people understand and move forward with confidence.
+        </p>
+        <ol className="relative space-y-7 border-l-2 border-primary/50 pl-6 sm:pl-8">
+          {journey.map((step) => (
+            <li key={step.years} className="relative">
+              <span className="absolute top-1.5 -left-[calc(1.5rem+7px)] size-3 rounded-full bg-primary ring-4 ring-background sm:-left-[calc(2rem+7px)]" aria-hidden="true" />
+              <p className="text-sm font-medium text-muted-foreground">{step.years}</p>
+              <h3 className="mt-0.5 text-lg font-semibold">{step.role}</h3>
+              <p className="mt-1 max-w-prose leading-relaxed">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="testimonials" className="mb-14 sm:mb-20">
+        <h2 id="testimonials" className={sectionHeading}>What colleagues say</h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          {testimonials.map((t) => (
+            <figure key={t.name} className="flex flex-col justify-between gap-5 border-t-2 border-primary pt-5">
+              <blockquote className="font-display text-xl leading-snug italic sm:text-2xl sm:leading-snug">
+                <p>“{t.quote}”</p>
+              </blockquote>
+              <figcaption className="text-sm">
+                <span className="font-semibold">{t.name}</span>
+                <span className="block text-muted-foreground">{t.context}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Excerpts from{" "}
+          <ExternalLink href="https://www.linkedin.com/in/caitlinhalla" className="text-link underline underline-offset-4">
+            recommendations on my LinkedIn profile
+          </ExternalLink>
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="focus">
+        <h2 id="focus" className={sectionHeading}>What I work on</h2>
+        <dl className="grid gap-4 sm:grid-cols-3 sm:gap-6">
+          {focusAreas.map(({ title, description }) => (
+            <div key={title} className="rounded-xl border-t-4 border-primary bg-card p-5 shadow-sm">
+              <dt className="font-semibold">{title}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   )
 }

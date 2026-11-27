@@ -1,319 +1,271 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Calendar, MapPin, Users, ExternalLink, Play, FileText } from "lucide-react"
+import { BulletList } from "@/components/BulletList"
+import { ExternalLink } from "@/components/ExternalLink"
+import { PageHeader } from "@/components/PageHeader"
+import { YouTubeEmbed } from "@/components/YouTubeEmbed"
+import { LinkedInVideo } from "@/components/LinkedInVideo"
+import { Calendar, MapPin, Users, ExternalLink as ExternalLinkIcon, Play, FileText, Mail, Radio, Presentation, Video, GraduationCap, CalendarDays, type LucideIcon } from "lucide-react"
 
 interface Talk {
   title: string
   event: string
   date: string
   location: string
-  type: "conference" | "webinar" | "podcast" | "workshop" | "meetup"
-  audience: string
+  type: "conference" | "webinar" | "podcast" | "workshop" | "meetup" | "video" | "course"
+  /** Optional: who was in the room, e.g. "Splunk customers" */
+  audience?: string
+  /** Optional YouTube video ID to embed */
+  youtubeId?: string
+  /** Optional LinkedIn post activity ID; these are featured at the top of the page */
+  linkedinActivityId?: string
   description: string
   links?: {
     slides?: string
     recording?: string
     blog?: string
+    event?: string
   }
   topics: string[]
+}
+
+const typeIcons: Record<Talk["type"], LucideIcon> = {
+  conference: Presentation,
+  webinar: Play,
+  podcast: Radio,
+  workshop: FileText,
+  meetup: Users,
+  video: Video,
+  course: GraduationCap,
 }
 
 export default function Speaking() {
   const talks: Talk[] = [
     {
-      title: "Building Developer-First Documentation at Scale",
-      event: "DevDocs Summit 2024",
-      date: "November 2024",
-      location: "San Francisco, CA",
-      type: "conference",
-      audience: "300+ developers",
-      description: "Explored strategies for creating documentation that developers actually want to use, covering everything from information architecture to interactive examples.",
+      title: "SPL It Out: Tokenomics at .conf26",
+      event: "Splunk .conf26",
+      date: "October 2026",
+      location: "Online",
+      type: "video",
+      linkedinActivityId: "7516196132763492352",
+      description: "A short explainer on Tokenomics in Splunk Agent Observability: one view of usage, adoption, and cost across AI coding assistants and LLM providers.",
       links: {
-        slides: "https://example.com/slides",
-        recording: "https://example.com/recording"
+        recording: "https://www.linkedin.com/posts/splunk_spl-it-out-tokenomics-at-conf26-activity-7516196132763492352-KLZG",
       },
-      topics: ["Documentation", "Developer Experience", "API Design"]
+      topics: ["AI Observability", "Cost Management", "LLMs"],
     },
     {
-      title: "Observability Storytelling: Making Metrics Meaningful",
-      event: "ObservabilityCON 2024",
-      date: "October 2024",
+      title: "SPL It Out: Agent Observability at .conf26",
+      event: "Splunk .conf26",
+      date: "September 2026",
+      location: "Online",
+      type: "video",
+      linkedinActivityId: "7511122699700785153",
+      description: "Observe, evaluate, guardrail: how Splunk Agent Observability helps teams trust what their AI agents do in production.",
+      links: {
+        recording: "https://www.linkedin.com/posts/splunk_spl-it-out-agent-observability-at-conf26-activity-7511122699700785153-O_-c",
+      },
+      topics: ["AI Agents", "Observability", "Guardrails"],
+    },
+    {
+      title: "Simplifying Observability for Java Microservices in Kubernetes",
+      event: "Splunk hands-on workshop",
+      date: "March 2025",
       location: "Virtual",
-      type: "webinar",
-      audience: "500+ attendees",
-      description: "How to transform complex observability data into compelling narratives that drive action and understanding across engineering teams.",
-      links: {
-        recording: "https://example.com/recording",
-        blog: "https://example.com/blog-post"
-      },
-      topics: ["Observability", "Technical Communication", "Data Storytelling"]
-    },
-    {
-      title: "The Technical Writer's Guide to Developer Relations",
-      event: "Write the Docs Portland",
-      date: "September 2024",
-      location: "Portland, OR",
-      type: "conference",
-      audience: "200+ technical writers",
-      description: "Bridging the gap between technical writing and developer advocacy, sharing practical strategies for writers transitioning into DevRel roles.",
-      links: {
-        slides: "https://example.com/slides"
-      },
-      topics: ["Developer Relations", "Career Development", "Technical Writing"]
-    },
-    {
-      title: "API Documentation That Developers Love",
-      event: "API World 2024",
-      date: "August 2024",
-      location: "San Jose, CA",
       type: "workshop",
-      audience: "50 participants",
-      description: "Hands-on workshop covering the essential elements of great API documentation, from getting started guides to comprehensive reference materials.",
+      description: "Attendees deployed an uninstrumented Java microservices app, installed the Splunk OpenTelemetry Collector, turned on automatic discovery and instrumentation, and explored AlwaysOn Profiling and database query performance. Co-presented with Mike Simon.",
       links: {
-        slides: "https://example.com/workshop-materials"
+        event: "https://discover.splunk.com/Simplifying-Observability-for-Java-Microservices-in-Kubernetes-Mar25.html",
       },
-      topics: ["API Documentation", "Developer Experience", "Workshop"]
+      topics: ["OpenTelemetry", "Kubernetes", "Java", "APM"],
     },
     {
-      title: "From Code to Content: Automating Documentation Workflows",
-      event: "Tech Writers of Silicon Valley",
-      date: "July 2024",
-      location: "San Francisco, CA",
-      type: "meetup",
-      audience: "80 attendees",
-      description: "Practical approaches to integrating documentation into CI/CD pipelines and leveraging docs-as-code methodologies for better collaboration.",
-      topics: ["Automation", "Docs-as-Code", "CI/CD"]
+      title: "Observability for Java: Automatic Discovery and Instrumentation in Kubernetes",
+      event: "Splunk interactive workshop series",
+      date: "2025",
+      location: "Virtual",
+      type: "workshop",
+      description: "A follow-up workshop covering the OpenTelemetry Collector, annotation-based auto-instrumentation, APM, profiling, Log Observer Connect, and Real User Monitoring. Co-presented with Mike Simon and Moss Normand.",
+      links: {
+        event: "https://discover.splunk.com/Observability-for-Java-Automatic-Discovery-and-Instrumentation-in-Kubernetes.html",
+      },
+      topics: ["OpenTelemetry", "Kubernetes", "Java", "RUM"],
     },
     {
-      title: "The Future of Technical Communication",
-      event: "DevRel Podcast",
-      date: "June 2024",
-      location: "Podcast",
-      type: "podcast",
-      audience: "10K+ downloads",
-      description: "Discussion about emerging trends in technical communication, the role of AI in documentation, and the evolution of developer advocacy.",
-      links: {
-        recording: "https://example.com/podcast"
-      },
-      topics: ["Future of Work", "AI", "Technical Communication"]
-    }
+      title: "Tips for Technical Interviewing Success",
+      event: "Year One",
+      date: "July 2023",
+      location: "Online course",
+      type: "course",
+      description: "A script and video lesson that walks early-career engineers through the technical interview process, with concrete steps to prepare and succeed.",
+      topics: ["Early-Career Engineers", "Interviewing"],
+    },
+    {
+      title: "How to Get Unstuck",
+      event: "Year One and Madecraft",
+      date: "April 2023",
+      location: "Online course",
+      type: "course",
+      description: "A course for newly hired engineers on recognizing when they're stuck, with practical techniques to get moving again and avoid getting stuck in the first place.",
+      topics: ["Early-Career Engineers", "Problem Solving"],
+    },
+    {
+      title: "How to Get Started with NerdGraph API Explorer",
+      event: "New Relic YouTube",
+      date: "May 2020",
+      location: "Online",
+      type: "video",
+      description: "How to query New Relic data through NerdGraph, the company's GraphQL API, using the NerdGraph API Explorer.",
+      youtubeId: "nPPQNS_AAIU",
+      links: { recording: "https://www.youtube.com/watch?v=nPPQNS_AAIU" },
+      topics: ["GraphQL", "APIs", "New Relic"],
+    },
   ]
 
-  const upcomingTalks = [
-    {
-      title: "Measuring Developer Experience Through Documentation",
-      event: "DX Summit 2025",
-      date: "March 2025",
-      location: "Austin, TX",
-      status: "confirmed"
-    },
-    {
-      title: "Building Community Through Content",
-      event: "Community Summit",
-      date: "April 2025",
-      location: "Seattle, WA", 
-      status: "proposed"
-    }
-  ]
+  const featured = talks.flatMap(({ linkedinActivityId, ...talk }) => (linkedinActivityId ? [{ ...talk, linkedinActivityId }] : []))
+  const others = talks.filter((talk) => !talk.linkedinActivityId)
 
   const speakingTopics = [
-    "API Documentation & Developer Experience",
-    "Technical Writing & Content Strategy",
-    "Developer Relations & Community Building",
-    "Observability & Monitoring",
-    "Docs-as-Code & Automation",
-    "Career Transitions in Tech",
-    "Remote Work & Distributed Teams",
-    "Open Source Documentation"
+    "OpenTelemetry and getting started with observability",
+    "Kubernetes monitoring and troubleshooting",
+    "Observability for AI agents and LLMs",
+    "Developer education and technical writing",
+    "Your first open source contribution",
+    "Career changes into tech, from teacher to engineer",
   ]
 
-  const getTypeIcon = (type: Talk['type']) => {
-    switch (type) {
-      case 'conference': return <Users className="h-4 w-4" />
-      case 'webinar': return <Play className="h-4 w-4" />
-      case 'podcast': return <Play className="h-4 w-4" />
-      case 'workshop': return <FileText className="h-4 w-4" />
-      case 'meetup': return <Users className="h-4 w-4" />
-      default: return <Users className="h-4 w-4" />
-    }
-  }
-
-  const getTypeColor = (type: Talk['type']) => {
-    switch (type) {
-      case 'conference': return 'bg-blue-100 text-blue-800'
-      case 'webinar': return 'bg-green-100 text-green-800'
-      case 'podcast': return 'bg-purple-100 text-purple-800'
-      case 'workshop': return 'bg-orange-100 text-orange-800'
-      case 'meetup': return 'bg-pink-100 text-pink-800'
-      default: return 'bg-gray-100 text-gray-800'
-    }
-  }
-
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold mb-2">Speaking & Talks</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          Sharing insights on technical communication, developer experience, and building better documentation.
+    <div className="mx-auto max-w-4xl">
+      <PageHeader title="Speaking & talks">
+        Workshops, videos, and courses on observability, OpenTelemetry, and growing as an engineer.
+      </PageHeader>
+
+      <aside aria-labelledby="invite" className="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 p-5 sm:flex-row sm:items-center sm:p-6">
+        <div>
+          <h2 id="invite" className="font-semibold">Interested in having me speak?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            I'd love to share my experience with your audience. Let's discuss how I can contribute to your event.
+          </p>
+        </div>
+        <Button asChild className="w-full shrink-0 sm:w-auto">
+          <a href="mailto:caitlinhalla@gmail.com?subject=Speaking Inquiry">
+            <Mail aria-hidden="true" />
+            Email about speaking
+          </a>
+        </Button>
+      </aside>
+
+      <section aria-labelledby="featured" className="mb-12 sm:mb-16">
+        <h2 id="featured" className="mb-2 font-display text-2xl font-semibold sm:text-3xl">Featured: SPL It Out at .conf26</h2>
+        <p className="mb-6 max-w-prose text-muted-foreground">
+          Two short videos I filmed with Splunk at .conf26, explaining new Agent Observability features.
         </p>
-      </div>
-
-      {/* Speaking Inquiry CTA */}
-      <Card className="mb-6 sm:mb-8 bg-primary/5 border-primary/20">
-        <CardContent className="pt-4 sm:pt-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex-1">
-              <h3 className="font-semibold mb-1 text-sm sm:text-base">Interested in having me speak?</h3>
-              <p className="text-xs sm:text-sm text-muted-foreground">
-                I'd love to share my experience with your audience. Let's discuss how I can contribute to your event.
-              </p>
-            </div>
-            <Button asChild className="w-full sm:w-auto">
-              <a href="mailto:caitlinhalla@gmail.com?subject=Speaking Inquiry">
-                Contact Me
-              </a>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Past Talks */}
-      <section className="mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Recent Talks</h2>
-        <div className="space-y-4 sm:space-y-6">
-          {talks.map((talk, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader className="pb-4">
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-                    <div className="flex-1 min-w-0">
-                      <CardTitle className="text-lg sm:text-xl leading-tight">{talk.title}</CardTitle>
-                      <CardDescription className="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
-                        <span className="flex items-center gap-1 text-xs sm:text-sm font-medium">
-                          {getTypeIcon(talk.type)}
-                          {talk.event}
-                        </span>
-                        <span className="hidden sm:inline">•</span>
-                        <span className="flex items-center gap-1 text-xs sm:text-sm">
-                          <Calendar className="h-3 w-3" />
-                          {talk.date}
-                        </span>
-                        <span className="hidden sm:inline">•</span>
-                        <span className="flex items-center gap-1 text-xs sm:text-sm">
-                          <MapPin className="h-3 w-3" />
-                          {talk.location}
-                        </span>
-                      </CardDescription>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Badge 
-                        variant="secondary" 
-                        className={`text-xs ${getTypeColor(talk.type)}`}
-                      >
-                        {talk.type}
-                      </Badge>
-                      <Badge variant="outline" className="text-xs">
-                        {talk.audience}
-                      </Badge>
-                    </div>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-0">
-                <p className="text-xs sm:text-sm text-muted-foreground mb-4 leading-relaxed">
-                  {talk.description}
-                </p>
-                
-                <div className="flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {talk.topics.map((topic) => (
-                      <Badge key={topic} variant="secondary" className="text-xs">
-                        {topic}
-                      </Badge>
-                    ))}
-                  </div>
-                  
-                  {talk.links && (
-                    <div className="flex flex-wrap gap-2">
-                      {talk.links.slides && (
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={talk.links.slides} target="_blank" rel="noopener noreferrer">
-                            <FileText className="mr-1 h-3 w-3" />
-                            Slides
-                          </a>
-                        </Button>
-                      )}
-                      {talk.links.recording && (
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={talk.links.recording} target="_blank" rel="noopener noreferrer">
-                            <Play className="mr-1 h-3 w-3" />
-                            Recording
-                          </a>
-                        </Button>
-                      )}
-                      {talk.links.blog && (
-                        <Button variant="outline" size="sm" asChild>
-                          <a href={talk.links.blog} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="mr-1 h-3 w-3" />
-                            Blog Post
-                          </a>
-                        </Button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+        <ul className="grid gap-8 sm:grid-cols-2">
+          {featured.map((talk) => (
+            <li key={talk.title} className="flex flex-col gap-4">
+              <LinkedInVideo activityId={talk.linkedinActivityId} title={talk.title} className="max-w-xs" showTitle={false} />
+              <div className="max-w-xs">
+                <h3 className="text-lg leading-snug font-semibold">{talk.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{talk.date}</p>
+                <p className="mt-2 leading-relaxed">{talk.description}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Upcoming Talks */}
-      <section className="mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Upcoming</h2>
-        <div className="space-y-3 sm:space-y-4">
-          {upcomingTalks.map((talk, index) => (
-            <Card key={index} className="border-dashed">
-              <CardContent className="pt-4 sm:pt-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-sm sm:text-base">{talk.title}</h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
-                      {talk.event} • {talk.date} • {talk.location}
-                    </p>
-                  </div>
-                  <Badge 
-                    variant={talk.status === 'confirmed' ? 'default' : 'secondary'}
-                    className="text-xs w-fit"
-                  >
-                    {talk.status}
-                  </Badge>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+      <section aria-labelledby="recent" className="mb-12 sm:mb-16">
+        <h2 id="recent" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Workshops, courses & videos</h2>
+        <ul className="space-y-5">
+          {others.map((talk) => {
+            const TypeIcon = typeIcons[talk.type]
+            return (
+              <li key={talk.title}>
+                <Card className="gap-4">
+                  <CardHeader>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <CardTitle className="text-lg leading-snug sm:text-xl">{talk.title}</CardTitle>
+                      <div className="order-first flex flex-wrap gap-1.5 sm:order-none sm:shrink-0">
+                        <Badge variant="secondary" className="capitalize">
+                          <TypeIcon aria-hidden="true" />
+                          {talk.type}
+                        </Badge>
+                        {talk.audience && <Badge variant="outline">{talk.audience}</Badge>}
+                      </div>
+                    </div>
+                    <CardDescription className="flex flex-col gap-x-4 gap-y-1 text-sm sm:flex-row sm:flex-wrap">
+                      <span className="font-medium text-foreground">{talk.event}</span>
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="size-3.5" aria-hidden="true" />
+                        {talk.date}
+                      </span>
+                      <span className="flex items-center gap-1.5">
+                        <MapPin className="size-3.5" aria-hidden="true" />
+                        {talk.location}
+                      </span>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="leading-relaxed">{talk.description}</p>
+                    {talk.youtubeId && <YouTubeEmbed id={talk.youtubeId} title={talk.title} />}
+                    <ul className="flex flex-wrap gap-1.5" aria-label="Topics">
+                      {talk.topics.map((topic) => (
+                        <li key={topic}>
+                          <Badge variant="secondary">{topic}</Badge>
+                        </li>
+                      ))}
+                    </ul>
+                    {talk.links && (
+                      <div className="flex flex-wrap gap-2">
+                        {talk.links.slides && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.slides}>
+                              <FileText aria-hidden="true" />
+                              Slides
+                            </ExternalLink>
+                          </Button>
+                        )}
+                        {talk.links.recording && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.recording}>
+                              <Play aria-hidden="true" />
+                              Watch
+                            </ExternalLink>
+                          </Button>
+                        )}
+                        {talk.links.event && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.event}>
+                              <CalendarDays aria-hidden="true" />
+                              Event page
+                            </ExternalLink>
+                          </Button>
+                        )}
+                        {talk.links.blog && (
+                          <Button variant="outline" size="sm" asChild>
+                            <ExternalLink href={talk.links.blog}>
+                              <ExternalLinkIcon aria-hidden="true" />
+                              Blog post
+                            </ExternalLink>
+                          </Button>
+                        )}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </li>
+            )
+          })}
+        </ul>
       </section>
 
-      {/* Speaking Topics */}
-      <section>
-        <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">Speaking Topics</h2>
-        <Card>
-          <CardContent className="pt-4 sm:pt-6">
-            <p className="text-xs sm:text-sm text-muted-foreground mb-4">
-              I enjoy speaking about the intersection of technology and communication. Here are some topics I'm passionate about:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-              {speakingTopics.map((topic, index) => (
-                <div key={index} className="flex items-start">
-                  <span className="text-primary mr-2 mt-0.5">•</span>
-                  <span className="text-xs sm:text-sm">{topic}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+      <section aria-labelledby="topics">
+        <h2 id="topics" className="mb-5 font-display text-2xl font-semibold sm:text-3xl">Speaking topics</h2>
+        <p className="mb-4 max-w-prose text-muted-foreground">
+          I enjoy speaking about the intersection of technology and communication. Here are some topics I'm passionate about:
+        </p>
+        <BulletList items={speakingTopics} className="grid gap-x-8 sm:grid-cols-2" />
       </section>
     </div>
   )

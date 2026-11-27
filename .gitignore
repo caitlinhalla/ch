@@ -30,3 +30,7 @@ dist-ssr
 !.yarn/releases
 !.yarn/patches
 !.yarn/plugins
+
+# Playwright
+playwright-report
+test-results

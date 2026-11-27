@@ -59,8 +59,13 @@ The project follows a standard Vite + React template structure:
 
 ## Development Notes
 
-- No testing framework is currently configured
-- ESLint is set up with basic React rules but can be expanded for production use (see README.md for type-aware rules)
+- Accessibility is a requirement: `make lint` runs eslint-plugin-jsx-a11y-x (strict); `make test-a11y` runs Playwright + axe (WCAG 2.2 AA) on every route in light/dark and desktop/mobile against the production build. CI (`.github/workflows/ci.yml`) runs both on PRs and before every deploy
+- Colour: `--primary` (brand teal) is a fill colour; use `text-link` (`--link`) for teal text so it passes contrast. Dark mode follows `prefers-color-scheme`
+- Shared components: `PageHeader` (h1 + per-page `<title>`), `ExternalLink` (new tab + screen-reader hint), `BulletList`, `YouTubeEmbed` (click-to-load, youtube-nocookie), `LinkedInVideo` (click-to-load embed of a native LinkedIn video post, by activity ID)
+- Type: Atkinson Hyperlegible Next for body/UI; Fraunces (SOFT axis) via the `font-display` class for page and section headings only, not card titles
+- Each content page leads with one featured item (home + Speaking: .conf26 videos; Writing: Kubernetes Monitoring guide; Projects: OpenTelemetry PR). Home testimonials are verbatim excerpts of public LinkedIn recommendations
+- Images: `public/ch.png` is the favicon artwork; the portrait is `public/images/ch.png` (`make portrait` regenerates 1x/2x AVIF/WebP; the source is her 460px GitHub avatar; any replacement should be 416px+). vite-plugin-image-optimizer recompresses images at build
+- Content must be real and verifiable: no placeholder talks/projects. Removed New Relic blog posts are linked via the Wayback Machine
 - Yarn 4, pinned via `yarnPath` (`.yarn/releases/`) so it runs without corepack; `nodeLinker: node-modules` (no Plug'n'Play)
 - Yarn's `npmMinimalAgeGate` (1 day) refuses package versions published in the last 24h; when upgrading, pick versions older than that (`npx npm-check-updates -u --cooldown 1`)
 - TypeScript: `@typescript/native` is TS 7 and provides `tsc` (used by `yarn build`); `typescript` is aliased to `@typescript/typescript6` because typescript-eslint needs the TS 6 API. Drop the alias once typescript-eslint supports TS 7.1+
