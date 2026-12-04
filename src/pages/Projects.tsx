@@ -81,12 +81,13 @@ export default function Projects() {
     },
     {
       title: "NerdGraph, New Relic's GraphQL API",
-      description: "Three and a half years building and operating NerdGraph, the high-traffic GraphQL API platform that internal teams and external developers use to reach New Relic data, plus the docs, tutorials, and videos that helped people use it.",
+      description: "Three and a half years on the team that built and operated NerdGraph, the high-traffic GraphQL API platform that internal teams and external developers use to reach New Relic data. I helped grow it from one integrated API to more than 70, and made the docs, tutorials, and videos that helped people use it.",
       type: "platform",
       technologies: ["Elixir", "GraphQL", "React"],
       highlights: [
-        "Built backend services and API endpoints in Elixir, with React front ends, deployed through CI/CD",
-        "Owned the team's internal developer support channel, debugging API usage for the engineering teams adopting NerdGraph",
+        "Built backend services and API endpoints with my team in Elixir, with React front ends, deployed through CI/CD",
+        "Evangelized NerdGraph internally through lunch-and-learns and internal conference talks, as more than 70 APIs integrated with it",
+        "Moderated the internal NerdGraph hero channel, debugging API usage and guiding the engineering teams adopting it",
         "Wrote about Chaos Panda, the NerdGraph testing tool that lets internal teams inject latency and failures into GraphQL responses in pre-production",
         "Contributed to the Unified API team's internal API documentation",
         "Presented the getting-started video for the NerdGraph API Explorer",

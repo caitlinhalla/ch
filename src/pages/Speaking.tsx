@@ -116,7 +116,7 @@ export default function Speaking() {
       date: "2020",
       location: "Online",
       type: "conference",
-      description: "How to explore and query New Relic data through NerdGraph, the GraphQL API I helped build and run.",
+      description: "How to explore and query New Relic data through NerdGraph, the GraphQL API my team built.",
       topics: ["GraphQL", "APIs", "New Relic"],
     },
     {
@@ -152,13 +152,13 @@ export default function Speaking() {
     "Designing and supporting developer-facing APIs",
     "Developer education and technical writing",
     "Your first open source contribution",
-    "Career changes into tech, from teacher to engineer",
+    "Career changes into tech, from teacher to developer",
   ]
 
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Speaking & talks">
-        Workshops, videos, conference talks, and courses on observability, OpenTelemetry, GraphQL APIs, and growing as an engineer.
+        Workshops, videos, conference talks, and courses on observability, OpenTelemetry, GraphQL APIs, and growing as a developer.
       </PageHeader>
 
       <aside aria-labelledby="invite" className="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 p-5 sm:flex-row sm:items-center sm:p-6">

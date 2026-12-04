@@ -22,7 +22,7 @@ export default function Resume() {
       ],
     },
     {
-      title: "Senior Software Engineer",
+      title: "Senior Software Developer",
       company: "YearOne",
       location: "Portland, OR, USA (Remote)",
       period: "Dec 2022 – Jul 2023",
@@ -32,26 +32,28 @@ export default function Resume() {
       ],
     },
     {
-      title: "Software Engineer, then Senior Software Engineer",
+      title: "Software Developer, then Senior Software Developer",
       company: "New Relic",
       location: "Portland, OR, USA",
       period: "Nov 2018 – Jun 2022",
       description: [
-        "Built and operated NerdGraph, New Relic's resilient, high-traffic GraphQL API platform for internal teams and external developers, in Elixir and GraphQL with React front ends, deployed through CI/CD",
-        "Owned the team's internal developer support: debugging API usage and unblocking the engineering teams adopting NerdGraph",
+        "Helped my team build and operate NerdGraph, New Relic's resilient, high-traffic GraphQL API platform for internal teams and external developers, in Elixir and GraphQL with React front ends, deployed through CI/CD",
+        "Evangelized NerdGraph inside New Relic, helping grow it from one integrated API to more than 70",
+        "Moderated the internal NerdGraph hero channel, giving support and usage guidance to the engineering teams adopting the API",
+        "Led internal lunch-and-learns and spoke at internal conferences to teach teams how to integrate with NerdGraph",
         "Partnered with product management, product marketing, docs, and engineering to ship NerdGraph's public API documentation, blog posts, video tutorials, and conference talks",
         "Spoke at Nerd Days 2020 and New Relic's internal UI Conference 2019 on getting started with NerdGraph and exploring data through it",
         "Mentored engineers from 2019 to 2022, and wrote about onboarding to unfamiliar systems and chaos engineering with GraphQL",
-        "Promoted to Senior Software Engineer in April 2022",
+        "Promoted to Senior Software Developer in April 2022",
       ],
     },
     {
-      title: "Software Engineer",
+      title: "Software Developer",
       company: "Zapproved",
       location: "Portland, OR, USA",
       period: "May 2017 – Nov 2018",
       description: [
-        "Hired as one of three founding engineers of the Core Team, a systems team created to find what Zapproved's three enterprise products had in common and build shared solutions",
+        "Hired as one of three founding developers of the Core Team, a systems team created to find what Zapproved's three enterprise products had in common and build shared solutions",
         "Designed and built cross-product backend systems and internal APIs in C#/.NET on AWS",
         "Shipped customer-facing features in two-week sprints with an Agile team",
       ],
@@ -91,6 +93,7 @@ export default function Resume() {
   const community = [
     { role: "OpenTelemetry contributor", detail: "Documentation contributions to opentelemetry.io", period: "2026 – Present" },
     { role: "Engineering mentor", detail: "New Relic", period: "2019 – 2022" },
+    { role: "NerdGraph hero channel moderator", detail: "New Relic's internal support channel for teams integrating with NerdGraph" },
     { role: "Assistant teacher, Bits & Bytes", detail: "After-school programming class for middle schoolers, Portland Public Schools", period: "Dec 2016 – Apr 2017" },
   ]
 
@@ -125,7 +128,7 @@ export default function Resume() {
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Resume">
-        Software engineer and developer advocate. Nine years in tech building production APIs and backend systems, then teaching developers to use them. I started out as a classroom teacher.
+        Software developer and developer advocate. Nine years in tech building production APIs and backend systems, then teaching developers to use them. I started out as a classroom teacher.
       </PageHeader>
 
       <section aria-labelledby="experience" className="mb-12 sm:mb-16">
@@ -192,7 +195,7 @@ export default function Resume() {
                 <li key={item.role}>
                   <h3 className="font-semibold">{item.role}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {item.detail}, {item.period}
+                    {item.period ? `${item.detail}, ${item.period}` : item.detail}
                   </p>
                   {index < community.length - 1 && <Separator className="mt-5" />}
                 </li>
