@@ -1,24 +1,18 @@
-# Portfolio Site
+# caitlinhalla.com
 
-1. Setup AWS credentials:
+Caitlin Halla's portfolio site: React, TypeScript, Vite and Tailwind.
 
-```shell
-aws configure
-```
-
-2. Deploy infrastructure:
+## Develop
 
 ```shell
-cd terraform
-cp terraform.tfvars.example terraform.tfvars
-terraform init
-terraform apply
+yarn install
+yarn dev
 ```
 
-3. Update Namecheap nameservers with the Route 53 nameservers from output
+`make lint` and `make test-a11y` run the same checks as CI.
 
-4. Deploy your site:
+## Publish
 
-```shell
-./deploy.sh
-```
+Open a pull request. When it's merged into `main`, GitHub Actions checks, builds and publishes the site to GitHub Pages at https://caitlinhalla.com. See [.github/workflows/README.md](.github/workflows/README.md) for the one-time Pages and DNS setup.
+
+The `terraform/` directory and the AWS targets in the `Makefile` describe the old S3 + CloudFront hosting. They're kept only to tear that down.
