@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import { Award, GitPullRequest, PenLine, Video, type LucideIcon } from "lucide-react"
+import { Code, GitPullRequest, PenLine, Video, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ExternalLink } from "@/components/ExternalLink"
 import { LinkedInVideo } from "@/components/LinkedInVideo"
@@ -14,36 +14,41 @@ interface Highlight {
 
 const highlights: Highlight[] = [
   { icon: Video, text: "Explaining Agent Observability and Tokenomics on camera at Splunk .conf26", href: "#featured", internal: true },
-  { icon: Award, text: "OpenTelemetry Certified Associate", href: "https://www.credly.com/badges/e5516056-6fcc-4a7d-92de-593792db2c5e/public_url" },
-  { icon: GitPullRequest, text: "Contributor to the OpenTelemetry docs", href: "https://github.com/open-telemetry/opentelemetry.io/pull/10966" },
-  { icon: PenLine, text: "30+ technical articles for Splunk and New Relic", href: "/writing", internal: true },
+  { icon: Code, text: "Built and ran NerdGraph, New Relic's high-traffic GraphQL API, in Elixir", href: "/resume", internal: true },
+  { icon: PenLine, text: "60+ hands-on articles and tutorials for Splunk since 2024", href: "/writing", internal: true },
+  { icon: GitPullRequest, text: "OpenTelemetry contributor and Certified Associate", href: "https://github.com/open-telemetry/opentelemetry.io/pull/10966" },
 ]
 
 const journey = [
   {
     years: "2012–2015",
     role: "Teacher, San Rafael City Schools",
-    detail: "Taught classes where most students were English language learners, and built our grade-level curriculum from scratch.",
+    detail: "Certified GLAD teacher and trainer-in-training. Designed curriculum from scratch with my grade-level team, for classes where most students were English language learners.",
   },
   {
-    years: "2017",
-    role: "Epicodus, then Zapproved",
-    detail: "Learned to code, joined Zapproved as an intern, and became a founding member of its Core systems team.",
+    years: "2016–2017",
+    role: "Epicodus, then Lumen Learning",
+    detail: "Learned to code, taught middle schoolers to program after school, and built a React redesign of Lumen Learning's Teacher Tools page as an intern.",
+  },
+  {
+    years: "2017–2018",
+    role: "Software Engineer, Zapproved",
+    detail: "Hired as one of three founding engineers of the Core Team, building shared backend systems in C#/.NET on AWS across three enterprise products.",
   },
   {
     years: "2018–2022",
-    role: "Senior Software Engineer, New Relic",
-    detail: "Built NerdGraph, New Relic's GraphQL API, plus the docs, videos, and talks that taught people to use it.",
+    role: "Software Engineer, then Senior, New Relic",
+    detail: "Built and operated NerdGraph, New Relic's GraphQL API, in Elixir. Ran internal developer support, mentored engineers, and made the docs, videos, and talks that taught people to use it.",
   },
   {
     years: "2022–2023",
-    role: "Senior Software Engineer, Year One",
-    detail: "Wrote and filmed courses that mentor engineers through their first year in tech.",
+    role: "Senior Software Engineer, YearOne",
+    detail: "Built Rails features for a platform that mentors early-career engineers, and wrote and filmed its video lessons.",
   },
   {
     years: "2024–now",
     role: "Senior Developer Evangelist, Splunk",
-    detail: "Articles, hands-on workshops, and videos on OpenTelemetry, Kubernetes, and observability for AI agents.",
+    detail: "60+ articles, workshops, and videos on OpenTelemetry, Kubernetes, and observability for AI agents, plus the sample apps behind them.",
   },
 ]
 
@@ -51,7 +56,7 @@ const testimonials = [
   {
     quote: "Her background as a teacher was evident and helped her be particularly successful in sharing knowledge in formal and informal settings.",
     name: "Caryn Baudoux",
-    context: "Her manager at New Relic",
+    context: "Worked with Caitlin at New Relic",
   },
   {
     quote: "Caitlin has achieved and shown more promise in her first year of software development than many other developers that I know.",
@@ -61,9 +66,9 @@ const testimonials = [
 ]
 
 const focusAreas = [
-  { title: "OpenTelemetry & observability", description: "Getting-started guides, Collector configuration, and certified OpenTelemetry know-how" },
-  { title: "Kubernetes", description: "Monitoring, logging, autoscaling, and troubleshooting clusters with Splunk Observability Cloud" },
-  { title: "Teaching developers", description: "Workshops, videos, and courses, from AI agent observability to your first open source PR" },
+  { title: "Backend systems & APIs", description: "GraphQL and REST APIs and the backend services behind them, in Elixir, Ruby, C#/.NET, and Python, shipped through CI/CD" },
+  { title: "Developer education", description: "Hands-on articles, workshops, sample apps, and video on OpenTelemetry, Kubernetes, and observability for AI agents" },
+  { title: "Developer community", description: "Mentoring engineers, supporting the developers who adopt an API, and contributing to open source" },
 ]
 
 const sectionHeading = "mb-5 font-display text-2xl font-semibold sm:text-3xl"
@@ -71,14 +76,14 @@ const sectionHeading = "mb-5 font-display text-2xl font-semibold sm:text-3xl"
 export default function Landing() {
   return (
     <div className="mx-auto max-w-4xl">
-      <title>Caitlin Halla · Developer Evangelist</title>
+      <title>Caitlin Halla · Software Engineer & Developer Advocate</title>
 
       <section aria-labelledby="intro" className="mb-14 grid items-center gap-8 sm:mb-20 md:grid-cols-[1fr_auto] md:gap-12">
         <div>
           <h1 id="intro" className="font-display text-5xl font-semibold sm:text-6xl lg:text-7xl">Caitlin Halla</h1>
-          <p className="mt-3 text-lg font-medium text-link sm:text-xl">Senior Developer Evangelist at Splunk</p>
+          <p className="mt-3 text-lg font-medium text-link sm:text-xl">Software engineer and developer advocate at Splunk</p>
           <p className="mt-5 max-w-xl text-xl leading-snug sm:text-2xl sm:leading-snug">
-            I make hard technical things feel simple, whether that's OpenTelemetry, Kubernetes, or observability for AI agents.
+            I've built production APIs and taught developers to use them. I make hard technical things feel simple, whether that's OpenTelemetry, Kubernetes, or observability for AI agents.
           </p>
           <ul className="mt-7 grid gap-2.5 sm:grid-cols-2" aria-label="Highlights">
             {highlights.map(({ icon: Icon, text, href, internal }) => {
@@ -142,7 +147,7 @@ export default function Landing() {
       </section>
 
       <section aria-labelledby="journey" className="mb-14 sm:mb-20">
-        <h2 id="journey" className={sectionHeading}>From the classroom to developer relations</h2>
+        <h2 id="journey" className={sectionHeading}>From the classroom to code to community</h2>
         <p className="mb-8 max-w-prose text-base leading-relaxed sm:text-lg sm:leading-relaxed">
           I've always loved making tricky topics feel simple. Whether I'm explaining photosynthesis to kindergarteners (true story), walking through a complex API integration, or writing about Kubernetes monitoring, the goal is the same: help people understand and move forward with confidence.
         </p>
