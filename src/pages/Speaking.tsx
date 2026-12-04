@@ -94,7 +94,7 @@ export default function Speaking() {
     },
     {
       title: "Tips for Technical Interviewing Success",
-      event: "Year One",
+      event: "YearOne",
       date: "July 2023",
       location: "Online course",
       type: "course",
@@ -103,12 +103,21 @@ export default function Speaking() {
     },
     {
       title: "How to Get Unstuck",
-      event: "Year One and Madecraft",
+      event: "YearOne and Madecraft",
       date: "April 2023",
       location: "Online course",
       type: "course",
       description: "A course for newly hired engineers on recognizing when they're stuck, with practical techniques to get moving again and avoid getting stuck in the first place.",
       topics: ["Early-Career Engineers", "Problem Solving"],
+    },
+    {
+      title: "Exploring Data with NerdGraph",
+      event: "New Relic Nerd Days",
+      date: "2020",
+      location: "Online",
+      type: "conference",
+      description: "How to explore and query New Relic data through NerdGraph, the GraphQL API my team built.",
+      topics: ["GraphQL", "APIs", "New Relic"],
     },
     {
       title: "How to Get Started with NerdGraph API Explorer",
@@ -121,6 +130,16 @@ export default function Speaking() {
       links: { recording: "https://www.youtube.com/watch?v=nPPQNS_AAIU" },
       topics: ["GraphQL", "APIs", "New Relic"],
     },
+    {
+      title: "Getting Started with NerdGraph",
+      event: "New Relic internal UI Conference",
+      date: "2019",
+      location: "Internal",
+      type: "conference",
+      audience: "New Relic engineers",
+      description: "An introduction to NerdGraph for the New Relic engineers adopting it.",
+      topics: ["GraphQL", "APIs", "Developer adoption"],
+    },
   ]
 
   const featured = talks.flatMap(({ linkedinActivityId, ...talk }) => (linkedinActivityId ? [{ ...talk, linkedinActivityId }] : []))
@@ -130,15 +149,16 @@ export default function Speaking() {
     "OpenTelemetry and getting started with observability",
     "Kubernetes monitoring and troubleshooting",
     "Observability for AI agents and LLMs",
+    "Designing and supporting developer-facing APIs",
     "Developer education and technical writing",
     "Your first open source contribution",
-    "Career changes into tech, from teacher to engineer",
+    "Career changes into tech, from teacher to developer",
   ]
 
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Speaking & talks">
-        Workshops, videos, and courses on observability, OpenTelemetry, and growing as an engineer.
+        Workshops, videos, conference talks, and courses on observability, OpenTelemetry, GraphQL APIs, and growing as a developer.
       </PageHeader>
 
       <aside aria-labelledby="invite" className="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 p-5 sm:flex-row sm:items-center sm:p-6">

@@ -5,13 +5,13 @@ import { BulletList } from "@/components/BulletList"
 import { ExternalLink } from "@/components/ExternalLink"
 import { PageHeader } from "@/components/PageHeader"
 import { cn } from "@/lib/utils"
-import { ExternalLink as ExternalLinkIcon, Star, GitFork, FileText, Code, Zap, BookOpen, PenLine, Mail, Play, type LucideIcon } from "lucide-react"
+import { ExternalLink as ExternalLinkIcon, Star, GitFork, FileText, Code, Zap, BookOpen, PenLine, Mail, Play, Server, Boxes, type LucideIcon } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
 
 interface Project {
   title: string
   description: string
-  type: "documentation" | "open-source" | "tool" | "content"
+  type: "documentation" | "open-source" | "tool" | "content" | "platform" | "sample-apps"
   technologies: string[]
   highlights: string[]
   links: {
@@ -33,6 +33,8 @@ const typeIcons: Record<Project["type"], LucideIcon> = {
   "open-source": Code,
   tool: Zap,
   content: PenLine,
+  platform: Server,
+  "sample-apps": Boxes,
 }
 
 // Status is also written out in text; the dot is only a visual cue.
@@ -61,11 +63,31 @@ export default function Projects() {
       status: "complete",
     },
     {
+      title: "Splunk sample apps and reference implementations",
+      description: "The working code behind my Splunk tutorials, in Splunk's public Developer Evangelist repository, so readers can run each example themselves.",
+      type: "sample-apps",
+      technologies: ["OpenTelemetry", "Elixir", "React", "PostgreSQL", "Java", "Kubernetes", "OpenTofu/Terraform"],
+      highlights: [
+        "Manual instrumentation: an Elixir/Phoenix and React app (Worms in Space) instrumented with the OpenTelemetry SDK, custom spans, Splunk RUM, and an OpenTelemetry Collector, one commit per step",
+        "Self-service observability: an OpenTofu/Terraform template for managing dashboards and charts as code",
+        "Secure Application: a Java app upgraded from the standard Splunk OTel Java agent to the security-enabled agent",
+        "Break a pod: a reproducible Kubernetes failure for the AI troubleshooting agent to diagnose",
+      ],
+      links: {
+        github: "https://github.com/splunk/evangelism-public",
+        article: "https://community.splunk.com/t5/Community-Blog/Manual-Instrumentation-with-Splunk-Observability-Cloud-The-What/ba-p/751816",
+      },
+      status: "active",
+    },
+    {
       title: "NerdGraph, New Relic's GraphQL API",
-      description: "Four years extending and maintaining NerdGraph, the high-traffic GraphQL API platform behind New Relic, along with the docs, tutorials, and videos that helped people use it.",
-      type: "documentation",
+      description: "Three and a half years on the team that built and operated NerdGraph, the high-traffic GraphQL API platform that internal teams and external developers use to reach New Relic data. I helped grow it from one integrated API to more than 70, and made the docs, tutorials, and videos that helped people use it.",
+      type: "platform",
       technologies: ["Elixir", "GraphQL", "React"],
       highlights: [
+        "Built backend services and API endpoints with my team in Elixir, with React front ends, deployed through CI/CD",
+        "Evangelized NerdGraph internally through lunch-and-learns and internal conference talks, as more than 70 APIs integrated with it",
+        "Moderated the internal NerdGraph hero channel, debugging API usage and guiding the engineering teams adopting it",
         "Wrote about Chaos Panda, the NerdGraph testing tool that lets internal teams inject latency and failures into GraphQL responses in pre-production",
         "Contributed to the Unified API team's internal API documentation",
         "Presented the getting-started video for the NerdGraph API Explorer",
@@ -77,7 +99,19 @@ export default function Projects() {
       status: "complete",
     },
     {
-      title: "Early-career engineering courses at Year One",
+      title: "caitlins_agent",
+      description: "A minimal AI agent built from scratch in Elixir, with no frameworks or SDKs: just HTTP requests to the Anthropic Messages API and pattern matching.",
+      type: "tool",
+      technologies: ["Elixir", "Anthropic API", "AI agents"],
+      highlights: [
+        "The whole agent loop in one recursive function: call the model, run any tool it asks for, send the result back, repeat",
+        "Tool schemas plus pattern-matched dispatch for web search, a sandboxed calculator, and note saving",
+      ],
+      links: { github: "https://github.com/caitlinhalla/caitlins_agent" },
+      status: "active",
+    },
+    {
+      title: "Early-career engineering courses at YearOne",
       description: "Scripts and on-camera video lessons that mentor new software engineers through their first year in tech.",
       type: "content",
       technologies: ["Video scripting", "Curriculum design"],
@@ -102,7 +136,7 @@ export default function Projects() {
       description: "A playful full-stack app for worms to schedule spacewalks... in space.",
       type: "open-source",
       technologies: ["Elixir", "GraphQL", "React"],
-      highlights: ["Elixir GraphQL API with a React front end"],
+      highlights: ["Elixir GraphQL API with a React front end", "Later became the sample app for my Manual Instrumentation series at Splunk"],
       links: { github: "https://github.com/caitlinhalla/worms_in_space" },
       status: "archived",
     },
@@ -122,7 +156,7 @@ export default function Projects() {
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Projects">
-        Open source contributions, API and documentation work, learning content, and things I've built for fun.
+        Open source contributions, production API work, the sample apps behind my tutorials, learning content, and things I've built for fun.
       </PageHeader>
 
       <section aria-labelledby="featured" className="mb-10 rounded-2xl bg-muted/60 p-6 sm:p-8">
