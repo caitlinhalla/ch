@@ -1,58 +1,59 @@
-name: Deploy to AWS S3
+name: Deploy to GitHub Pages
 
+# Every merge to main (main only changes through a pull request) is checked,
+# built, and published to GitHub Pages at https://caitlinhalla.com.
 on:
   push:
     branches: [main]
-  workflow_dispatch: # Allow manual triggering
+  workflow_dispatch: # Allow manual re-publishing
+
+permissions:
+  contents: read
+
+# One publish at a time; a newer merge supersedes a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   check:
     uses: ./.github/workflows/ci.yml
 
-  deploy:
+  build:
     needs: check
     runs-on: ubuntu-latest
-    
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v7
+    - uses: actions/checkout@v7
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v7
+    - uses: actions/setup-node@v7
       with:
         node-version: '24'
 
-    # The runner's global Yarn is 1.x; corepack switches to the version pinned
-    # in package.json "packageManager" (Yarn 4). Must run after setup-node.
-    - name: Enable corepack
-      run: corepack enable
+    # The runner's global Yarn is 1.x; corepack switches to the pinned Yarn 4.
+    - run: corepack enable
 
-    - name: Install dependencies
-      run: yarn install --immutable
+    - run: yarn install --immutable
 
-    - name: Build application
-      run: yarn build
+    - run: yarn build
 
-    - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v4
+    # GitHub Pages has no SPA rewrites: it serves 404.html for unknown paths,
+    # so a copy of the app shell lets deep links like /speaking load the router.
+    - name: Add SPA fallback
+      run: cp dist/index.html dist/404.html
+
+    - uses: actions/upload-pages-artifact@v5
       with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: us-east-1
+        path: dist
 
-    - name: Deploy to S3
-      run: |
-        aws s3 sync ./dist s3://${{ secrets.S3_BUCKET_NAME }} --delete --exact-timestamps
-      
-    - name: Invalidate CloudFront
-      run: |
-        aws cloudfront create-invalidation \
-          --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
-          --paths "/*"
-
-    - name: Deployment summary
-      run: |
-        echo "🚀 Deployment completed successfully!"
-        echo "📦 Files uploaded to S3: s3://${{ secrets.S3_BUCKET_NAME }}"
-        echo "🌐 Website URL: https://caitlinhalla.com"
-        echo "⚡ CloudFront cache invalidated"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - id: deployment
+      uses: actions/deploy-pages@v5
