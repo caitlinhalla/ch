@@ -131,7 +131,7 @@ export default function Resume() {
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Resume">
-        Software developer and developer advocate. Nine years in tech building production APIs and backend systems, then teaching developers to use them. I started out as a classroom teacher.
+        I started out as a classroom teacher, then spent six years as a software developer building production APIs and backend systems. As a developer evangelist at Splunk, I bring the two together, teaching developers through articles, workshops, and video.
       </PageHeader>
 
       <section aria-labelledby="experience" className="mb-12 sm:mb-16">
