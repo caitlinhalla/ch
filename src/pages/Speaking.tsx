@@ -69,6 +69,36 @@ export default function Speaking() {
       topics: ["AI Agents", "Observability", "Guardrails"],
     },
     {
+      title: "I got Claude certified so you don't have to (5 tips)",
+      event: "Caitlin Decodes on YouTube",
+      date: "June 2026",
+      location: "Online",
+      type: "video",
+      description: "Five tips from earning a Claude certification, in under a minute and a half.",
+      links: { recording: "https://www.youtube.com/shorts/w2dm6looHzs" },
+      topics: ["AI", "Learning"],
+    },
+    {
+      title: "Anthropic + OpenTelemetry: instrumenting an AI agent in 90 seconds",
+      event: "Caitlin Decodes on YouTube",
+      date: "May 2026",
+      location: "Online",
+      type: "video",
+      description: "A 90-second walkthrough of adding OpenTelemetry to an AI agent built on the Anthropic API.",
+      links: { recording: "https://www.youtube.com/shorts/is1XoGc45So" },
+      topics: ["OpenTelemetry", "AI Agents", "Anthropic API"],
+    },
+    {
+      title: "I added OpenTelemetry to my AI agent (the bottleneck surprised me)",
+      event: "Caitlin Decodes on YouTube",
+      date: "May 2026",
+      location: "Online",
+      type: "video",
+      description: "What tracing my own AI agent with OpenTelemetry showed about where its time actually goes.",
+      links: { recording: "https://www.youtube.com/shorts/IbMGBueUJD4" },
+      topics: ["OpenTelemetry", "AI Agents", "Tracing"],
+    },
+    {
       title: "Simplifying Observability for Java Microservices in Kubernetes",
       event: "Splunk hands-on workshop",
       date: "March 2025",
@@ -94,7 +124,7 @@ export default function Speaking() {
     },
     {
       title: "Tips for Technical Interviewing Success",
-      event: "Year One",
+      event: "YearOne",
       date: "July 2023",
       location: "Online course",
       type: "course",
@@ -103,12 +133,21 @@ export default function Speaking() {
     },
     {
       title: "How to Get Unstuck",
-      event: "Year One and Madecraft",
+      event: "YearOne and Madecraft",
       date: "April 2023",
       location: "Online course",
       type: "course",
       description: "A course for newly hired engineers on recognizing when they're stuck, with practical techniques to get moving again and avoid getting stuck in the first place.",
       topics: ["Early-Career Engineers", "Problem Solving"],
+    },
+    {
+      title: "Exploring Data with NerdGraph",
+      event: "New Relic Nerd Days",
+      date: "2020",
+      location: "Online",
+      type: "conference",
+      description: "How to explore and query New Relic data through NerdGraph, the GraphQL API my team built.",
+      topics: ["GraphQL", "APIs", "New Relic"],
     },
     {
       title: "How to Get Started with NerdGraph API Explorer",
@@ -121,6 +160,16 @@ export default function Speaking() {
       links: { recording: "https://www.youtube.com/watch?v=nPPQNS_AAIU" },
       topics: ["GraphQL", "APIs", "New Relic"],
     },
+    {
+      title: "Getting Started with NerdGraph",
+      event: "New Relic internal UI Conference",
+      date: "2019",
+      location: "Internal",
+      type: "conference",
+      audience: "New Relic engineers",
+      description: "An introduction to NerdGraph for the New Relic engineers adopting it.",
+      topics: ["GraphQL", "APIs", "Developer adoption"],
+    },
   ]
 
   const featured = talks.flatMap(({ linkedinActivityId, ...talk }) => (linkedinActivityId ? [{ ...talk, linkedinActivityId }] : []))
@@ -130,15 +179,16 @@ export default function Speaking() {
     "OpenTelemetry and getting started with observability",
     "Kubernetes monitoring and troubleshooting",
     "Observability for AI agents and LLMs",
+    "Designing and supporting developer-facing APIs",
     "Developer education and technical writing",
     "Your first open source contribution",
-    "Career changes into tech, from teacher to engineer",
+    "Career changes into tech, from teacher to developer",
   ]
 
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Speaking & talks">
-        Workshops, videos, and courses on observability, OpenTelemetry, and growing as an engineer.
+        Workshops, videos, conference talks, and courses on observability, OpenTelemetry, GraphQL APIs, and growing as a developer.
       </PageHeader>
 
       <aside aria-labelledby="invite" className="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 p-5 sm:flex-row sm:items-center sm:p-6">
