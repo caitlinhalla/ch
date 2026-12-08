@@ -23,7 +23,7 @@ const journey = [
   {
     years: "2012–2015",
     role: "Teacher, San Rafael City Schools",
-    detail: "Certified GLAD teacher and trainer-in-training. Designed curriculum from scratch with my grade-level team, for classes where most students were English language learners.",
+    detail: "Certified GLAD teacher and trainer-in-training. Designed curriculum from scratch with my grade-level team, for classes where most students were English language learners. Won a 2015 Golden Bell Award.",
   },
   {
     years: "2016–2017",

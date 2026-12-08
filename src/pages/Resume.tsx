@@ -73,10 +73,13 @@ export default function Resume() {
       location: "San Rafael, CA, USA",
       period: "Dec 2012 – Jun 2015",
       description: [
-        "Taught classes of 65% English language learners and 81% low-income students as a certified Guided Language Acquisition Design (GLAD) teacher and teacher Trainer-In-Training",
-        "Raised 93% of students' California English Language Development Test scores from below average to above average in one school year",
-        "Designed curriculum from scratch with my grade-level team, aligned to Common Core and Next Generation Science Standards",
+        "Taught classes of 65% English language learners and 81% low-income students as a certified Guided Language Acquisition Design (GLAD) teacher and Trainer-In-Training",
+        "Raised 93% of English learners' California English Language Development Test scores from below average to above average in one school year",
+        "Improved students' Dynamic Indicators of Basic Early Literacy Skills (DIBELS) results from 48% proficient to 91% by the end of the school year",
+        "Designed curriculum from scratch with grade-level peers, based on GLAD research and aligned to Common Core and Next Generation Science Standards",
         "Organized and led school-wide Individual Education Plan (IEP) meetings",
+        "Ran family engagement nights and helped coordinate the school's Fiesta del Sol community fair",
+        "Won a 2015 Golden Bell Award for exceptional teaching",
       ],
     },
   ]
