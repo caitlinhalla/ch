@@ -177,7 +177,6 @@ export default function Speaking() {
 
   const speakingTopics = [
     "OpenTelemetry and getting started with observability",
-    "Kubernetes monitoring and troubleshooting",
     "Observability for AI agents and LLMs",
     "Designing and supporting developer-facing APIs",
     "Developer education and technical writing",
