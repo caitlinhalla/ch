@@ -49,6 +49,8 @@ test("every page sets its own title", async ({ page }) => {
 
 test("skip link moves focus to main content", async ({ page }) => {
   await page.goto("/resume")
+  // Wait for React to render the page before tabbing, or Tab can land before the skip link exists.
+  await expect(page.locator("h1")).toBeVisible()
   await page.keyboard.press("Tab")
   const skip = page.getByRole("link", { name: "Skip to content" })
   await expect(skip).toBeFocused()
