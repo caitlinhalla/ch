@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import { FileText, User, PenTool, Menu, Mic, Code, Mail } from "lucide-react"
 import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { ExternalLink } from "./ExternalLink"
+import { ThemeToggle } from "./ThemeToggle"
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet"
 
 const navLinks = [
@@ -74,6 +75,7 @@ export default function Layout() {
               <a href="mailto:caitlinhalla@gmail.com?subject=Portfolio" className={iconLinkClass} aria-label="Email Caitlin">
                 <Mail className="size-5" aria-hidden="true" />
               </a>
+              <ThemeToggle className={cn(iconLinkClass, "cursor-pointer")} />
               <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                 <SheetTrigger className={cn(iconLinkClass, "md:hidden")} aria-label="Open menu">
                   <Menu className="size-5" aria-hidden="true" />
