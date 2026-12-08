@@ -32,7 +32,7 @@ export default function Resume() {
       ],
     },
     {
-      title: "Software Developer, then Senior Software Developer",
+      title: "Senior Software Developer",
       company: "New Relic",
       location: "Portland, OR, USA",
       period: "Nov 2018 – Jun 2022",

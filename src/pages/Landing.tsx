@@ -37,7 +37,7 @@ const journey = [
   },
   {
     years: "2018–2022",
-    role: "Software Developer, then Senior, New Relic",
+    role: "Senior Software Developer, New Relic",
     detail: "Helped my team build NerdGraph, New Relic's GraphQL API, in Elixir, and evangelized it internally from one integrated API to 70+. Moderated its support channel, led lunch-and-learns, and mentored engineers.",
   },
   {
