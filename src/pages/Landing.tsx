@@ -56,7 +56,7 @@ const testimonials = [
   {
     quote: "Her background as a teacher was evident and helped her be particularly successful in sharing knowledge in formal and informal settings.",
     name: "Caryn Baudoux",
-    context: "Worked with Caitlin at New Relic",
+    context: "Caitlin's manager at New Relic",
   },
   {
     quote: "Caitlin has achieved and shown more promise in her first year of software development than many other developers that I know.",
