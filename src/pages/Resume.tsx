@@ -36,6 +36,10 @@ export default function Resume() {
       company: "New Relic",
       location: "Portland, OR, USA",
       period: "Nov 2018 – Jun 2022",
+      roles: [
+        { title: "Senior Software Developer", period: "Apr 2022 – Jun 2022" },
+        { title: "Software Developer", period: "Nov 2018 – Apr 2022" },
+      ],
       description: [
         "Helped my team build and operate NerdGraph, New Relic's resilient, high-traffic GraphQL API platform for internal teams and external developers, in Elixir and GraphQL with React front ends, deployed through CI/CD",
         "Evangelized NerdGraph inside New Relic, helping grow it from one integrated API to more than 70",
@@ -44,7 +48,6 @@ export default function Resume() {
         "Partnered with product management, product marketing, docs, and engineering to ship NerdGraph's public API documentation, blog posts, video tutorials, and conference talks",
         "Spoke at Nerd Days 2020 and New Relic's internal UI Conference 2019 on getting started with NerdGraph and exploring data through it",
         "Mentored engineers from 2019 to 2022, and wrote about onboarding to unfamiliar systems and chaos engineering with GraphQL",
-        "Promoted to Senior Software Developer in April 2022",
       ],
     },
     {
@@ -142,22 +145,34 @@ export default function Resume() {
               <Card className="gap-4">
                 <CardHeader>
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                    <CardTitle className="text-lg sm:text-xl">{job.title}</CardTitle>
+                    <CardTitle className="text-lg sm:text-xl">{job.roles ? job.company : job.title}</CardTitle>
                     <Badge variant="secondary" className="order-first sm:order-none">
                       <Calendar aria-hidden="true" />
                       {job.period}
                     </Badge>
                   </div>
                   <CardDescription className="flex flex-col gap-x-4 gap-y-1 text-sm sm:flex-row sm:flex-wrap">
-                    <span className="flex items-center gap-1.5">
-                      <Building2 className="size-3.5" aria-hidden="true" />
-                      {job.company}
-                    </span>
+                    {!job.roles && (
+                      <span className="flex items-center gap-1.5">
+                        <Building2 className="size-3.5" aria-hidden="true" />
+                        {job.company}
+                      </span>
+                    )}
                     <span className="flex items-center gap-1.5">
                       <MapPin className="size-3.5" aria-hidden="true" />
                       {job.location}
                     </span>
                   </CardDescription>
+                  {job.roles && (
+                    <ol aria-label={`Roles at ${job.company}, most recent first`} className="mt-1 space-y-0.5 border-l-2 border-primary/40 pl-3 text-sm">
+                      {job.roles.map((role) => (
+                        <li key={role.title}>
+                          <span className="font-medium text-foreground">{role.title}</span>
+                          <span className="text-muted-foreground">, {role.period}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </CardHeader>
                 <CardContent>
                   <BulletList items={job.description} className="text-sm sm:text-base" />
