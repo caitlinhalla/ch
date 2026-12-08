@@ -6,7 +6,7 @@ import { ExternalLink } from "@/components/ExternalLink"
 import { PageHeader } from "@/components/PageHeader"
 import { YouTubeEmbed } from "@/components/YouTubeEmbed"
 import { LinkedInVideo } from "@/components/LinkedInVideo"
-import { Calendar, MapPin, Users, ExternalLink as ExternalLinkIcon, Play, FileText, Mail, Radio, Presentation, Video, GraduationCap, CalendarDays, type LucideIcon } from "lucide-react"
+import { Calendar, MapPin, Users, ExternalLink as ExternalLinkIcon, Play, FileText, Radio, Presentation, Video, GraduationCap, CalendarDays, type LucideIcon } from "lucide-react"
 
 interface Talk {
   title: string
@@ -177,7 +177,6 @@ export default function Speaking() {
 
   const speakingTopics = [
     "OpenTelemetry and getting started with observability",
-    "Kubernetes monitoring and troubleshooting",
     "Observability for AI agents and LLMs",
     "Designing and supporting developer-facing APIs",
     "Developer education and technical writing",
@@ -190,21 +189,6 @@ export default function Speaking() {
       <PageHeader title="Speaking & talks">
         Workshops, videos, conference talks, and courses on observability, OpenTelemetry, GraphQL APIs, and growing as a developer.
       </PageHeader>
-
-      <aside aria-labelledby="invite" className="mb-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 p-5 sm:flex-row sm:items-center sm:p-6">
-        <div>
-          <h2 id="invite" className="font-semibold">Interested in having me speak?</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            I'd love to share my experience with your audience. Let's discuss how I can contribute to your event.
-          </p>
-        </div>
-        <Button asChild className="w-full shrink-0 sm:w-auto">
-          <a href="mailto:caitlinhalla@gmail.com?subject=Speaking Inquiry">
-            <Mail aria-hidden="true" />
-            Email about speaking
-          </a>
-        </Button>
-      </aside>
 
       <section aria-labelledby="featured" className="mb-12 sm:mb-16">
         <h2 id="featured" className="mb-2 font-display text-2xl font-semibold sm:text-3xl">Featured: SPL It Out at .conf26</h2>

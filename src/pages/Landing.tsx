@@ -37,7 +37,7 @@ const journey = [
   },
   {
     years: "2018–2022",
-    role: "Software Developer, then Senior, New Relic",
+    role: "Senior Software Developer, New Relic",
     detail: "Helped my team build NerdGraph, New Relic's GraphQL API, in Elixir, and evangelized it internally from one integrated API to 70+. Moderated its support channel, led lunch-and-learns, and mentored engineers.",
   },
   {
@@ -81,7 +81,7 @@ export default function Landing() {
       <section aria-labelledby="intro" className="mb-14 grid items-center gap-8 sm:mb-20 md:grid-cols-[1fr_auto] md:gap-12">
         <div>
           <h1 id="intro" className="font-display text-5xl font-semibold sm:text-6xl lg:text-7xl">Caitlin Halla</h1>
-          <p className="mt-3 text-lg font-medium text-link sm:text-xl">Software developer and developer advocate at Splunk</p>
+          <p className="mt-3 text-lg font-medium text-link sm:text-xl">Software developer turned Senior Developer Evangelist at Splunk</p>
           <p className="mt-5 max-w-xl text-xl leading-snug sm:text-2xl sm:leading-snug">
             I've built production APIs and taught developers to use them. I make hard technical things feel simple, whether that's OpenTelemetry, Kubernetes, or observability for AI agents.
           </p>

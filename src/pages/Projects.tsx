@@ -5,7 +5,7 @@ import { BulletList } from "@/components/BulletList"
 import { ExternalLink } from "@/components/ExternalLink"
 import { PageHeader } from "@/components/PageHeader"
 import { cn } from "@/lib/utils"
-import { ExternalLink as ExternalLinkIcon, Star, GitFork, FileText, Code, Zap, BookOpen, PenLine, Mail, Play, Server, Boxes, type LucideIcon } from "lucide-react"
+import { ExternalLink as ExternalLinkIcon, Star, GitFork, FileText, Code, Zap, BookOpen, PenLine, Play, Server, Boxes, type LucideIcon } from "lucide-react"
 import { FaGithub } from "react-icons/fa"
 
 interface Project {
@@ -289,27 +289,6 @@ export default function Projects() {
           )
         })}
       </ul>
-
-      <aside aria-labelledby="collaborate" className="rounded-xl border bg-muted/40 p-6 sm:p-8">
-        <h2 id="collaborate" className="font-display text-xl font-semibold">Interested in collaboration?</h2>
-        <p className="mt-2 max-w-prose text-muted-foreground">
-          I'm always open to working on interesting projects that improve developer experience and technical communication.
-        </p>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <Button asChild className="w-full sm:w-auto">
-            <a href="mailto:caitlinhalla@gmail.com?subject=Project Collaboration">
-              <Mail aria-hidden="true" />
-              Email about a project
-            </a>
-          </Button>
-          <Button variant="outline" asChild className="w-full sm:w-auto">
-            <ExternalLink href="https://github.com/caitlinhalla">
-              <FaGithub aria-hidden="true" />
-              View GitHub
-            </ExternalLink>
-          </Button>
-        </div>
-      </aside>
     </div>
   )
 }
