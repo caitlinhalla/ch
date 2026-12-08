@@ -577,7 +577,7 @@ export default function Writing() {
   return (
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Writing">
-        68 hands-on articles and tutorials on OpenTelemetry, Kubernetes, AI agents, Observability as Code, and what new engineers need to know.
+        68 hands-on articles and tutorials on OpenTelemetry, Kubernetes, AI agents, Observability as Code, what new engineers need to know, and more.
       </PageHeader>
 
       {featured && featuredDate && (
