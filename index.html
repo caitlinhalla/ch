@@ -6,9 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caitlin Halla · Software Developer & Developer Advocate</title>
   <meta name="description" content="Caitlin Halla is a software developer and developer advocate. She helped build and grow New Relic's GraphQL API, and now writes, teaches, and speaks about OpenTelemetry, Kubernetes, and observability for AI agents at Splunk." />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafafa" />
+  <script>
+    // Apply a saved dark-mode choice before first paint (light is the default).
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark")
+        document.querySelector('meta[name="theme-color"]').content = "#0a0d12"
+      }
+    } catch {}
+  </script>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="canonical" href="https://caitlinhalla.com/" />

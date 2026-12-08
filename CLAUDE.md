@@ -61,7 +61,7 @@ The project follows a standard Vite + React template structure:
 
 - Accessibility is a requirement: `make lint` runs eslint-plugin-jsx-a11y-x (strict); `make test-a11y` runs Playwright + axe (WCAG 2.2 AA) on every route in light/dark and desktop/mobile against the production build. CI (`.github/workflows/ci.yml`) runs both on PRs and before every deploy
 - Hosting: GitHub Pages (repo caitlinhalla/ch). `main` requires a PR; every merge runs `.github/workflows/deploy.yml` (CI, build, `404.html` SPA fallback, publish). No AWS: `terraform/` and the Makefile's AWS targets are legacy, kept only for teardown
-- Colour: `--primary` (brand teal) is a fill colour; use `text-link` (`--link`) for teal text so it passes contrast. Dark mode follows `prefers-color-scheme`
+- Colour: `--primary` (brand teal) is a fill colour; use `text-link` (`--link`) for teal text so it passes contrast. Light by default (ignores the OS setting); `ThemeToggle` in the header adds `.dark` to `<html>` and saves `theme=dark` in localStorage, and an inline script in `index.html` applies it before first paint. The `dark:` variant is class-based
 - Shared components: `PageHeader` (h1 + per-page `<title>`), `ExternalLink` (new tab + screen-reader hint), `BulletList`, `YouTubeEmbed` (click-to-load, youtube-nocookie), `LinkedInVideo` (click-to-load embed of a native LinkedIn video post, by activity ID)
 - Type: Atkinson Hyperlegible Next for body/UI; Fraunces (SOFT axis) via the `font-display` class for page and section headings only, not card titles
 - Each content page leads with one featured item (home + Speaking: .conf26 videos; Writing: Kubernetes Monitoring guide; Projects: OpenTelemetry PR). Home testimonials are verbatim excerpts of public LinkedIn recommendations

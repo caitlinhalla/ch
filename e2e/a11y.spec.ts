@@ -6,7 +6,9 @@ const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-prac
 
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`${scheme} mode`, () => {
-    test.use({ colorScheme: scheme })
+    test.beforeEach(async ({ page }) => {
+      if (scheme === "dark") await page.addInitScript(() => localStorage.setItem("theme", "dark"))
+    })
 
     for (const route of routes) {
       test(`${route} has no axe violations`, async ({ page }) => {
@@ -19,6 +21,23 @@ for (const scheme of ["light", "dark"] as const) {
   })
 }
 
+test("light by default; the toggle switches to dark and the choice persists", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.goto("/")
+  const html = page.locator("html")
+  await expect(html).not.toHaveClass(/dark/)
+  const toggle = page.getByRole("button", { name: "Dark mode" })
+  await expect(toggle).toHaveAttribute("aria-pressed", "false")
+  await toggle.click()
+  await expect(html).toHaveClass(/dark/)
+  await expect(toggle).toHaveAttribute("aria-pressed", "true")
+  await page.reload()
+  await expect(html).toHaveClass(/dark/)
+  await page.getByRole("button", { name: "Dark mode" }).click()
+  await page.reload()
+  await expect(html).not.toHaveClass(/dark/)
+})
+
 test("every page sets its own title", async ({ page }) => {
   const titles = new Set<string>()
   for (const route of routes) {
@@ -30,6 +49,8 @@ test("every page sets its own title", async ({ page }) => {
 
 test("skip link moves focus to main content", async ({ page }) => {
   await page.goto("/resume")
+  // Wait for React to render the page before tabbing, or Tab can land before the skip link exists.
+  await expect(page.locator("h1")).toBeVisible()
   await page.keyboard.press("Tab")
   const skip = page.getByRole("link", { name: "Skip to content" })
   await expect(skip).toBeFocused()
